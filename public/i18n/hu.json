@@ -1,0 +1,369 @@
+{
+
+  "MENU_ITEMS":{
+    "HOME": "Kezdőlap",
+    "RENTAL_APARTMENTS": "Kiadó Lakások",
+    "LOGIN": "Bejelentkezés",
+    "PROFILE": "Profil",
+    "FAVORITES": "Kedvencek",
+    "MESSAGES": "Üzenetek",
+    "SETTINGS": "Adataim",
+    "MY_LISTINGS": "Hirdetéseim",
+    "LOGOUT": "Kijelentkezés",
+    "POST_LISTING": "Hirdetésfeladás"
+  },
+
+  "COPYRIGHT": "© 2026 Amanacer Budapest. Minden jog fenntartva.",
+
+
+
+
+
+  "HOME_PAGE":{
+    "FIRST_SECTION":{
+      "TITLE": "Egy város, ezernyi lehetőség",
+      "LINK": "Irány a kiadó lakásokhoz ⟶",
+      "TEXT1": "Budapest tele van lehetőségekkel, mi pedig egyszerűvé tesszük a lakásbérlést. Egy modern, átlátható és emberközeli felületen kötjük össze a bérlőket és a lakástulajdonosokat, közvetítők és rejtett díjak nélkül. Legyen szó új otthon kereséséről vagy megbízható bérlő megtalálásáról, nálunk a folyamat gyors, biztonságos és stresszmentes. Minden egy helyen, néhány kattintással, hogy a bérlés valóban egy új kezdet lehessen."
+    
+    },
+
+
+    "SECOND_SECTION": {
+      "TITLE": "Eredményeink számokban",
+      "LINK": "Gyors, átlátható, eredményes",
+      "STAT": {
+        "ONE" : "Szakmai tapasztalat",
+        "ONE_DESC": "Több mint tizenöt éve dolgozunk az ingatlanpiacon, stabil helyismerettel és megbízható szakmai háttérrel.",
+        "ONE_UNIT" : "ÉV",
+        "TWO": "Elégedett ügyfelek aránya",
+        "TWO_DESC": "Ügyfeleink többsége elégedett a folyamat gyorsaságával, átláthatóságával és eredményeivel.",
+        "THREE": "Sikeres ügyletek havonta",
+        "THREE_DESC": "Havonta átlagosan több mint hetven sikeres bérbeadást zárunk le, különböző típusú ingatlanokkal."
+      }
+    },
+
+
+    "THIRD_SECTION":{
+      "TITLE": "Lakáskiadás pár lépésben",
+      "LINK": "Hirdetésfeladás   ⟶",
+      "STEP_ONE":{
+        "STEP": "1. lépés",
+        "TITLE": "Lépj be vagy regisztrálj",
+        "DESCRIPTION": "Hozz létre egy fiókot néhány kattintással, hogy biztonságosan kezelhesd hirdetéseidet és adataidat."
+      },
+      "STEP_TWO":{
+        "STEP": "2. lépés",
+        "TITLE": "Töltsd ki az alapadatokat",
+        "DESCRIPTION": "Egy vezetett űrlap segítségével megadhatod a lakás legfontosabb adatait – cím, ár, alapterület és egyéb alapinformációk."
+      },
+      "STEP_THREE":{
+        "STEP": "3. lépés",
+        "TITLE": "Egészítsd ki a hirdetésed",
+        "DESCRIPTION": "A profilod „Hirdetéseim” menüpontjában megtalálod a létrehozott lakásodat. Itt feltölthetsz képeket, leírást, és további részleteket adhatsz meg az ingatlanról."
+      },
+      "STEP_FOUR":{
+        "STEP": "4. lépés",
+        "TITLE": "Kezeld könnyedén",
+        "DESCRIPTION": "A hirdetés bármikor módosítható – frissítheted az árat, képeket vagy bármely információt, hogy naprakész maradjon."
+      }
+    },
+
+
+    "FOURTH_SECTION":{
+      "TITLE": "Legfrisebb hirdetések",
+      "LINK": "Még több kiadó lakás  ⟶"
+    }
+  },
+
+
+
+
+
+  "SEARCH_COMPONENT":{
+    "ADVANCED_LINK": "Részletes kereső",
+    "SEARCHING": "Keresés",
+
+    "LOCATION_LIMIT": "Maximum {{ max }} hely adható hozzá!",
+    "CLEAR_LOCATION_LINKS": "Összes eltávolítása",
+    "SELECT_A_DISTRICT": "Kerület kiválasztása",
+    "NO_RESULT": "Nincs találat",
+    "SELECTED_COUNT": "{{ count }} kiválasztva",
+    "ANY": "mindegy",
+    "YES": "van",
+    "WITH_PHOTOS_ONLY": "Csak fotóval",
+    "ANIMAL_FRIENDLY": "Állatbarát",
+    "CLEAR_SETTINGS": "Beállítások törlése",
+    "CANCEL": "mégse",
+    "DISTRICT_WITH_NUMBER": "{{ number }}. kerület",
+    "LOCATION_TYPE": {
+      "district": "kerület",
+      "neighborhood": "városrész",
+      "street": "utca"
+    }
+    
+
+  },
+
+
+  "APARTMENTS":{
+    "LOCATION": "HELY",
+    "LOCATION_PLACEHOLDER": "Kerület, városrész vagy utca",
+    "PRICE": "ÁR (ezer Ft)",
+    "SIZE":"MÉRET (m²)",
+    "ROOM_COUNT": "SZOBASZÁM",
+
+    "ELEVATOR": "lift",
+    "BALCONY": "erkély",
+    "AIR_CONDITIONING": "légkondi",
+    "ENERGY_EFFICIENT": "energiahatékony",
+    "GARDEN_CONNECTION": "kertkapcsolatos",
+    "BARRIER_FREE": "akadálymentesített",
+    "FURNISHED": "bútorozott",
+    "ATTIC": "tetőtéri",
+    "NUMBER_OF_FLOORS": "épület szintjei",
+    "MINIMUM_RENTAL_PERIOD": "min. bérlési idő",
+    "COMMON_CHARGES": "közösköltség",
+    "UTILITIES": "rezsikökltség", 
+    "RENTAL_DETAILS": "Bérleti feltételek",
+    "LAYOUT": "Elrendezés",
+    "PROPERTY_DETAILS": "Ingatlan jellemzői",
+    "AMENITIES": "Extrák",
+
+    "FLOOR": "emelet",
+    "FLOOR_WITH_NUMBER": "{{ floor }}. emelet",
+    "BASEMENT": "Szuterén",
+    "MEZZANINE": "Félemelet",
+    "GROUND": "Földszint",
+    "ABOVE10":"10 felett",
+
+    "COMMON": {
+      "NOT_SPECIFIED": "nincs megadva",
+      "YES": "igen/van",
+      "NO": "nem/nincs"
+    },
+
+    "TYPE": "Típus",
+    "CONDITION": "Állapot",
+    "VIEW": "Kilátás",
+    "ORIENTATION": "Tájolás",
+    "PARKING": "Parkolás",
+    "BATHROOM_LAYOUT": "Fürdőszoba elrendezés",
+
+    "VIEW_TYPE": {
+      "courtyard": "Udvari kilátás",
+      "street": "Utcai kilátás",
+      "panoramic": "Panorámás kilátás",
+      "garden": "Kerti kilátás"
+    },
+
+    "PROPERTY_TYPE": {
+      "prefab": "Panel",
+      "brick": "Tégla",
+      "formwork": "Zsalukő"
+    },
+
+    "BATHROOM_TYPE": {
+      "separate": "Külön helyiségben",
+      "combined": "Egy helyiségben",
+      "both": "Külön és egyben is"
+    },
+
+    "CONDITION_TYPE": {
+      "newlyBuilt": "Új építésű",
+      "likeNew": "Újszerű",
+      "renovated": "Felújított",
+      "goodCondition": "Jó állapotú",
+      "averageCondition": "Átlagos állapotú",
+      "needsRenovation": "Felújítandó",
+      "unfinished": "Befejezetlen"
+    },
+
+    "ORIENTATION_TYPE": {
+      "north": "Észak",
+      "northeast": "Északkelet",
+      "east": "Kelet",
+      "southeast": "Délkelet",
+      "south": "Dél",
+      "southwest": "Délnyugat",
+      "west": "Nyugat",
+      "northwest": "Északnyugat"
+    },
+
+    "PARKING_TYPE": {
+      "courtyardSpot": "Udvari parkoló",
+      "garageSpace": "Garázs",
+      "publicStreet": "Közterületi parkoló"
+    }
+
+  },
+
+
+  "APARTMENTS_COMPONENT": {
+    "TITLE": "Kiadó lakások",
+    "SUBTITLE": "Összesen {{ number }} találat",
+
+    "ORDER": {
+      "DEFAULT": "Alap rendezés",
+      "PRICE_ASC": "Ár szerint növekvő",
+      "PRICE_DESC": "Ár szerint csökkenő",
+      "AREA_ASC": "Alapterület szerint növekvő",
+      "AREA_DESC": "Alapterület szerint csökkenő",
+      "ROOM_ASC": "Szobák száma szerint növekvő",
+      "ROOM_DESC": "Szobák száma szerint csökkenő",
+      "SQM_PRICE_ASC": "Négyzetméterár szerint növekvő",
+      "SQM_PRICE_DESC": "Négyzetméterár szerint csökkenő"
+    }
+
+  },
+
+  "HUF": "Ft",
+  "MONTH": "hó",
+  "NOT_SPECIFIED": "nincs megadva",
+   "INVALID_HOUSE_NUMBER": "Kérjük, valós házszámot adj meg. Használható karakterek: számok (1–9), pont (.), kötőjel (-), per jel (/).",
+ "PASSWORD": "Jelszó (min. 8 karakter)",
+  "PASSWORD2": "Jelszó",
+  "PASSWORD_REPEAT": "Jelszó újra",
+    
+
+
+
+  "AUTH": {
+    "FIRST_TIME_HERE": "Először jársz itt?",
+    "REGISTER_INTRO": "Regisztrálj most, és kezdd el a lakáskeresést vagy hirdetést Budapesten!",
+    "REGISTER_BUTTON": "Regisztráció",
+
+    "WELCOME_BACK": "Üdv újra itt!",
+    "LOGIN_INTRO": "Már vártunk! Jelentkezz be, és folytasd ott, ahol abbahagytad.",
+    "LOGIN_BUTTON": "Belépek",
+
+    "FORGOT_PASSWORD": "Elfelejtett jelszó",
+    "FORGOT_PASSWORD_INTRO": "Add meg az e-mail címed, és elküldünk egy hivatkozást a jelszavad visszaállításához.",
+    "SEND_BUTTON": "Küldés",
+    "CANCEL_BUTTON": "Mégsem",
+
+    "INVALID_EMAIL": "Érvénytelen email formátum",
+    "BACK_TO_LOGIN": "Vissza a bejelentkezéshez!",
+
+    "JOIN_US": "Csatlakozz hozzánk! Töltsd ki az alábbi adatokat a fiók létrehozásához.",
+    "ALREADY_HAVE_ACCOUNT": "Van már fiókod?",
+    "LOGIN_HERE": "Jelentkezz be!",
+
+    "REQUIRED_FIELD": "Kötelező mező",
+    "MIN_LENGTH_8": "Legalább 8 karakter",
+    "PASSWORDS_NOT_MATCH": "A jelszavak nem egyeznek",
+
+    "LOGIN_WELCOME": "Üdvözlünk! Kérlek add meg az e-mail címed és jelszavad a belépéshez.",
+    "REGISTER_HERE": "Regisztrálj!",
+    "NO_ACCOUNT_YET": "Még nincs fiókod?",
+    "FORGOT_PASSWORD_LINK": "Elfelejtettem a jelszavam",
+
+    "OR": "vagy"
+  },
+
+
+
+
+
+
+  "HOME": "Kezdőlap",
+  "RENTAL_APARTMENTS": "Kiadó Lakások",
+  "LOGIN": "Bejelentkezés",
+  "PROFILE": "Profil",
+  "POST_AD": "Hirdetésfeladás",
+  
+  
+  
+  "SEARCH_BUTTON": "Keresés",
+  "LOCATION_HINT": "Kerület, városrész vagy utca neve",
+  "PRICE_HINT": "ár",
+  "SIZE_HINT": "alapterület",
+  "ROOMS_HINT": "szobaszám",
+
+  "ADD_LISTING_FORM_TITLE": "Percek alatt feladhatod hirdetésed",
+  "ADD_LISTING_FORM_SUBTITLE": "Kíváncsi vagy, hogyan néz ki a hirdetésfeladás menete? ",
+  "ADD_LISTING_FORM_SUBTITLE_LINK": "Nézd meg a folyamatot!",
+  "ADD_LISTING_FORM_BOTTOM_TITLE": "Fotókkal és részletes adatokkal feladás után bővítheted a hirdetésed!",
+  "ADD_LISTING_FORM_BOTTOM_SUBTITLE": "A jól kitöltött hirdetések gyorsabban vonzzák az érdeklődőket.",
+  "ADD_LISTING_FORM_BUTTON": "Feladom a hirdetést",
+  "ADD_LISTING_FORM_FIELD_TITLE_CONTACT": "Adataim",
+  "ADD_LISTING_FORM_FIELD_TITLE_ADDRESS": "Cím",
+  "ADD_LISTING_FORM_FIELD_TITLE_AREA": "Méret",
+  "ADD_LISTING_FORM_FIELD_TITLE_DESCRIPTION": "Leírás",
+  "ADD_LISTING_FORM_FIELD_TITLE_PRICE": "Ár",
+
+  "LISTING_CONTACT_INFO": " A neved nem fog megjelenni a hirdetésed adatlapján.",
+  "LISTING_CONTACT_CHECKBOX": " Ne jelenjen meg a hirdetésben ",
+  "LISTING_CONTACT_CHECKBOX_LINK": "Mit jelent ez?",
+  "LISTING_FIELD_BUTTON_NEXT": "Tovább",
+
+  "LISTING_ADDRESS_INFO": " Az ingatlan címét a hirdetésfeladást követő nem tudod módosítani!",
+  "LISTING_ADDRESS_CHECKBOX": "A házszám ne jelenjen meg a hirdetésben ",
+  "LISTING_ADDRESS_CHECKBOX_INFO": " Ebben az esetben az ingatlant a megadott utca, tér közepén jelöljük a térképen.",
+
+  "LISTING_AREA_INFO": "Az ingatlan alapterületét a hirdetésfeladást követő nem tudod módosítani!",
+  "LISTING_AREA_INFO_BOX_1": "Az alapterületbe a tulajdoni lap szerinti lakható területet írd csak be. Ha abban erről nem szerepel információ, akkor a legalább 190 cm belmagasságú, huzamosabb emberi tartozkodásra alkalmas, füthető heyliségek területét írd ide. Ne számold bele a nyitott galériát, erkélyt, teraszt, garázst, pincét.",
+  "LISTING_AREA_INFO_BOX_2": "Szobának a legalább 6 m² alapterületű, természetes megvilágítású, füthető, falakkal körülhatárolt lakóhelyiség számít. A nyitott galéria, hall, beépített erkély vagy terasz nem tüntethető fel szobaként.",
+  "LISTING_PRICE_INFO": "A megadott árat így jelenítjük majd meg",
+
+  "EMAIL": "Email",
+  "LASTNAME": "Vezetéknév",
+  "FIRSTNAME": "Keresztnév",
+  "MOBILE": "Telefonszám",
+  "DISTRICT": "Kerület",
+  "STREET": "Utca, út, tér",
+  "CHOOSE_DISTRICT": "Válassz kerületet!",
+  "NEIGHBORHOODS": "Városrész",
+  "CHOOSE_NEIGHBORHOODS": "Válassz városrészt!",
+  "HOUSE_NUMBER": "Házszám",
+  "SIZE": "Alpaterület",
+  "ROOMS_NUMBER": "Szobák száma",
+  "DESCRIPTIPN_LABEL": "Írd le, mit tartasz legfontosabbnak az ingatlanoddal kapcsolatban!",
+  
+  "PRICE": "Ár forintban",
+  
+
+
+  "ERROR_REQUIRED": "A mező kitöltése kötelező!",
+  "ERROR_INVALID_NAME": "Kérjük, a valódi neved add meg.",
+  "ERROR_INVALID_PHONE": "A telefonszám formátuma nem megfelelő! (pl: +36301234567)",
+  "ERROR_DESCRIPTION_MIN_LENGTH":  "A keresőknek fontosak az ingatlan és környékének jellemzői. Kérjük, írj róla többet!",
+  "ERROR_PRICE_INVALID_NUMBER": "Érvénytelen számformátum.",
+  "ERROR_PRICE_MIN_ONE": "Az ár nem lehet kisebb, mint 1 Ft/hó.",
+  "ERROR_PRICE_MAX_EXCEEDED": "Az ár értéke túl nagy.",
+  
+  "ROOM": "szoba",
+
+  "THOUSAND": "ezer",
+  "MILLION": "millió",
+  "BILLION": "milliárd",
+  "QUADRILLION": "trilliárd",
+
+  "MODAL_INFO_TITLE": "Hogyan működik a hirdetésfeladás?",
+  "MODAL_INFO_STEP1_TITLE": "1. Ingatlan alapadatai és hirdetés aktiválása",
+  "MODAL_INFO_STEP1_TEXT": "Add meg az alapadatokat az ingatlanodról, és már aktiváljuk is a hirdetésed, hogy az érdeklődők mielőbb rátaláljanak.",
+  "MODAL_INFO_STEP2_TITLE": "2. Hirdetési csomagjaink",
+  "MODAL_INFO_STEP2_TEXT": "Kiválaszthatod, milyen csomagot szeretnél kérni a hirdetésedhez. Ha nem az ingyenes csomagot választod, a kosárhoz irányítunk, ahol véglegesítheted a megrendelésed.",
+  "MODAL_INFO_STEP3_TITLE": "3. Képek feltöltése, részletes adatok és kiegészítő szolgáltatások",
+  "MODAL_INFO_STEP3_TEXT": "A csomag kiválasztása után a hirdetéskezelő felületre jutsz. Itt töltheted fel a fotókat és alaprajzokat, további információkat adhatsz meg az ingatlanról, és kiegészítő szolgáltatásaink közül is választhatsz, hogy hirdetésed még hatékonyabb legyen.",
+
+
+
+  "MODAL_HIDE_PHONE_TITLE": "Telefonszám elrejtése",
+  "MODAL_HIDE_PHONE_TEXT_1": "Amennyiben a telefonszámodat nem szeretnéd megjeleníteni a hirdetésedben, az érdeklődők csak üzenetben tudják felvenni veled a kapcsolatot. Ezeket az üzeneteket az amanecer budapest felületén láthatod.",
+  "MODAL_HIDE_PHONE_TEXT_2": "A telefonszám elrejtése csak erre a hirdetésedre vonatkozik. Amennyiben a többi hirdetéseden is szeretnéd elrejteni, kérjük, minden hirdetésnél állítsd ezt be!",
+
+
+
+   "FILTER_LABEL":{
+    "type": "Típus",
+    "condition": "Állapot",
+    "view": "Kilátás",
+    "orientation": "Tájolás",
+    "parking": "Parkolás",
+    "bathroomLayout": "Fürdőszoba elrendezés"
+  },
+
+  "ANY": "mindegy",
+  "SELECTED": "kiválasztva"
+
+}

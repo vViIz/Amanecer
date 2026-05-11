@@ -1,0 +1,29 @@
+<div class="paginator">
+
+  <!-- Bal nyíl -->
+  <button class="arrow" (click)="prev()" [disabled]="currentPage === 1">
+    <img src="/icons/left.png">
+  </button>
+
+  <!-- Oldalszámok -->
+  <div class="pages-container"  *ngIf="!compact">
+    <ng-container *ngFor="let page of pages; let i = index">
+      <button
+        class="page"
+        [class.active]="page === currentPage"
+        (click)="goToPage(page)"
+        [disabled]="page === '...'"
+        >
+        {{ page }}
+      </button>
+    </ng-container>
+  </div>
+   
+  <span *ngIf="compact">{{ currentPage }} / {{ totalPages }}</span>
+
+  <!-- Jobb nyíl -->
+  <button class="arrow" (click)="next()" [disabled]="currentPage === totalPages">
+    <img src="/icons/right.png">
+  </button>
+
+</div>

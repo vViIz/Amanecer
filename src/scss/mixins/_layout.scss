@@ -1,0 +1,64 @@
+@use "breakpoints" as *;
+
+@mixin grid($min-width, $gap, $justify: start){
+    display: grid;
+    /*
+    repeat(): ezt a függvényt arra használjuk, hogy ne kelljen manuálisan megadni minden egyes oszlop szélességét.
+    auto-fill: azt jelenti, hogy a grid annyi oszlopot fog generálni, amennyit a rendelkezésre álló hely (például a szülő elem szélessége) elbír.
+    minmax(min, max): lehetővé teszi, hogy a grid oszlopai dinamikusan alkalmazkodjanak a rendelkezésre álló helyhez, miközben meghatározhatunk egy minimális és maximális szélességet.
+    1fr: Az fr a "fractional unit" (tört) rövidítése, amely a grid konténerének szabad helyét jelenti.  Az 1fr azt jelenti, hogy az oszlop elfoglalja a maradék hely egy részét.
+    */
+    grid-template-columns: repeat(auto-fill, minmax($min-width, 1fr));
+    gap: $gap; 
+    width: 100%;
+    justify-content: $justify;
+}
+
+
+
+
+
+@mixin flex($direction: row, $wrap: nowrap, $justify: flex-start, $align: stretch, $gap: 0px){
+    display: flex;
+    flex-direction: $direction;
+    flex-wrap: $wrap;
+    justify-content: $justify; 
+    align-items: $align;
+    gap: $gap; 
+}
+
+
+
+
+
+@mixin section(
+  $background: white, 
+  $padding-x: 30px,
+  $content-max-width: 1200px,
+  $content-padding: 80px 0,
+  $overflow: hidden,
+  $height: auto
+  ){
+
+  overflow: $overflow;
+  background-color: $background;
+  height: $height;
+  padding: 0 $padding-x;
+  box-sizing: border-box;
+
+  @include responsive(listing){
+    /*
+    String interpoláció, azaz a benne lévő kifejezést szövegként illeszti be
+    Azért, mert SCSS nem tudja önmagában a változót beilleszteni calc() műveletbe.
+    */
+    padding: 0 calc(#{$padding-x} - 10px);
+  }  
+
+  .content{
+    max-width: $content-max-width;
+    width: 100%;
+    height: 100%;
+    padding: $content-padding;
+    margin: 0 auto;
+  }
+}

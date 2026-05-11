@@ -1,0 +1,254 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+.advanced-panel{
+  width: 100%;
+  background-color: white;
+  border-radius: 5px;
+  
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  
+  min-height: 300px;
+  height: auto;
+
+
+  .title{
+    @include text($size:13px, $weight:700, $uppercase:true, $line: 20px);
+    flex:1;
+  }
+  
+
+  .advanced-content{
+    height: auto;
+    width: 100%;
+    @include flex($direction: column, $gap: 20px);
+    padding: 60px 30px 15px 30px;
+    box-sizing: border-box;
+
+    @include responsive(thousandPx){
+      padding: 45px 10px 45px 10px;
+    }
+
+
+    .advanced-grid{
+      display: grid;
+      grid-template-columns: 2fr 1fr 2fr;
+      gap: 80px;
+
+      @include responsive(thousandPx){
+        grid-template-columns: 1fr;
+        gap: 45px
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+.filters-multi{
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 15px;
+}
+  
+
+
+
+
+
+
+
+.filters-radio{
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 15px;
+  align-content: flex-start;
+
+
+  @include responsive(thousandPx) {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+
+  @include responsive(listing) {
+    grid-template-columns: 1fr;
+  }
+
+
+  .wrapper{
+    padding: 10px 0px 5px 0px;
+    box-sizing: border-box;
+    @include flex($direction: row, $justify: space-between, $gap: 20px);
+    height: 60px;
+
+     
+    @include responsive(thousandPx){
+      @include flex($direction: column, $gap:0px, $justify: space-between);
+      padding: 7px 10px;
+    }
+
+
+    .radio-options{
+      @include flex($direction: column, $justify: space-between);
+      height: 45px;
+
+      @include responsive(thousandPx){
+        @include flex( $gap: 20px);
+        height: 20px;
+      }
+
+            
+      label{
+        @include text($size:13px, $weight: 400, $color: grey);       
+        @include flex($align: center, $gap: 10px);   
+      }
+
+
+      input[type="radio"] {
+        accent-color: $blue;
+        height: 18px;
+        width: 18px;
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+.filters-extra{
+  padding: 0 2px 0 20px;
+  @include flex($direction: column,$gap:45px);
+  min-width: 275px;
+
+  @include responsive(thousandPx){
+    padding: 0 10px;
+    min-width: auto;
+  }
+  
+
+  .field{
+    padding-top: 10px;
+    height: 75px;
+    @include flex($direction: column, $justify: space-between);
+    box-sizing: border-box;
+
+    .field-row{
+      @include flex($gap:10px, $justify: space-between,$align: flex-end);
+      width: 100%;
+      box-sizing: border-box;
+
+      app-custom-select{
+        flex: 1;
+          
+        ::ng-deep .dropdown {
+          max-height: 200px;
+          overflow-y: auto;
+          max-width: 100%;
+        }
+      }
+    } 
+  }
+
+
+  .checkbox-group{
+    @include flex($direction: column, $gap: 8px);
+
+    label{
+      display: inline-flex;
+      align-items: center;   
+      @include text($size:12px, $weight:700, $line: 20px, $uppercase: true);
+    }
+
+
+    input[type="checkbox"]:checked {
+      accent-color: $color-grayish-blue;
+    }
+
+
+    input[type="checkbox"] {
+      margin-right: 8px;
+      border-radius: 15px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+
+  .reset{
+    height: 20px;
+    margin-top: 15px;
+    width: 100%;
+
+
+    img{
+      width: 15px;
+      height: 15px;
+      padding-right: 5px;
+    }
+
+
+    a{
+      @include a($hover-color: $color-red);
+      @include text(
+        $color: $color-red,  
+        $size: 14px, 
+        $weight: 400,
+        $line: 16px,
+        $uppercase: true
+        );
+    }
+  } 
+}
+
+
+
+
+
+
+
+
+.buttons{
+  position: sticky;
+  bottom: 0;
+  margin-top: 45px;
+  padding: 15px 30px;
+  background-color: whitesmoke;
+  border-radius: 0 0 5px 5px;
+  box-shadow:  0 -4px 12px rgba(0, 0, 0, 0.08);
+
+  @include flex($gap: 10px, $justify: center);
+ 
+  @include responsive(thousandPx){
+    padding: 15px 20px;
+  }
+
+  button{
+    @include button($width: 200px, $height: 45px, $radius: 5px);
+    @include text($uppercase: true, $size: 14px, $weight: 400, $align: center);
+  }
+
+
+  .cancel{
+    background: transparent;
+    border: 2px solid $color-grayish-blue;
+    color: $color-grayish-blue;
+  }
+
+  .search{
+    background: $color-grayish-blue;
+    color: $white;
+  }
+}

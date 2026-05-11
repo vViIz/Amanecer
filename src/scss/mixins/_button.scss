@@ -1,0 +1,76 @@
+@use "variables" as *;
+@use "typography" as *;
+
+
+
+@mixin button($width: 300px, $height: 40px, $radius: 0, $background: $grayish-blue, $color: white, $font-size: 15px, $font-weight: 700){
+    max-width: $width;
+    width: 100%;
+    height: $height;
+    border-radius: $radius;
+    background-color: $background;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
+    @include text($size: $font-size, $uppercase: true, $color: $color, $align: center, $weight: $font-weight);
+
+    &:focus{
+        outline: 0;
+    }
+
+    &:hover{
+        scale: 1.02;
+    }
+}
+
+
+@mixin close-button($color: #666){
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    font-weight: bold;
+    color: $color;
+    cursor: pointer;
+    z-index: 10;
+    background: transparent;
+    border: none;
+
+}
+
+
+
+@mixin close($color: white){
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    @include text(
+        $color: $color, 
+        $uppercase: true, 
+        $weight: 400,
+        $size: 13px
+        );
+
+    &:hover{
+        scale: 1.02;
+    }
+
+}
+
+
+
+
+@mixin input($width: 300px, $height: 40px, $background: $input-grey, $padding: 15px, $min-width: 200px, $radius: 0){
+    max-width: $width;
+    width: 100%;
+    min-width: $min-width;
+    height: $height;
+    background-color: $background;
+    padding: $padding;
+    border: none;
+    box-sizing: border-box;
+    outline: none;
+    border-radius: $radius;
+}
+

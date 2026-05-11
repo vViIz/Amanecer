@@ -1,0 +1,35 @@
+<app-modal maxWidth="1000px">
+    <div class="container" #container>
+
+        <ng-container *ngIf="isMobile">
+            <app-login-form *ngIf="isSignInActive" (registerClicked)="signUp()" ></app-login-form>
+            <app-register-form *ngIf="!isSignInActive" (loginClicked)="signIn()" ></app-register-form>
+        </ng-container>
+
+        <ng-container *ngIf="!isMobile">
+            <app-login-form></app-login-form>
+            <app-register-form></app-register-form>
+        </ng-container>
+
+
+        <div class="blue-container">
+            <div class="blue-content">
+                <div class="blue-panel slide-right">
+                    <div class="title">{{"AUTH.FIRST_TIME_HERE" | translate}}</div>
+                      <div class="text">
+                        {{"AUTH.REGISTER_INTRO" | translate}}
+                    </div>
+                    <button (click)="signUp()">{{"AUTH.REGISTER_BUTTON" | translate}}</button>
+                    
+                </div>
+                <div class="blue-panel slide-left">
+                    <div class="title">{{"AUTH.WELCOME_BACK" | translate}}</div>
+                      <div class="text">{{"AUTH.LOGIN_INTRO" | translate}}
+                        
+                    </div>
+                     <button (click)="signIn()">{{"AUTH.LOGIN_BUTTON" | translate}}</button>
+                </div> 
+            </div>
+        </div>
+    </div>
+</app-modal>

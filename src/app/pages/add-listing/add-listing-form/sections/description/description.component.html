@@ -1,0 +1,33 @@
+<div class="form-section-content" >
+    <form [formGroup]="group">
+        <div class="field-description">
+            <label>
+                {{ "DESCRIPTIPN_LABEL" | translate }}
+            </label>                     
+            <textarea type="text" [attr.maxLength]="maxLength"  minlength="3" formControlName="description"  (blur)="onBlur()" [ngClass]="{'error-highlight': hasBlurred && group.get('description')?.invalid}"></textarea> 
+            <div class="error-and-counter">    
+                <div class="error">
+                    <ng-container *ngIf=" group.get('description')?.touched">
+                        <ng-container *ngIf="hasBlurred && group.get('description')?.hasError('required'); else descError">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                        <ng-template #descError>
+                            <div *ngIf="hasBlurred && group.get('description')?.errors?.['minlength']">
+                                {{ "ERROR_DESCRIPTION_MIN_LENGTH" | translate }}
+                            </div>
+                        </ng-template>
+                    </ng-container>
+                </div>
+                <div class="char-counter" [class.over-limit]="group.get('description')?.value?.length  > maxLength">
+                    {{ group.get('description')?.value?.length || 0 }} / {{ maxLength }}
+                </div> 
+            </div>
+            
+            
+           
+        </div>
+    </form>
+    <div class="button-wrapper">
+        <button type="button"  (click)="onNext()">{{ "LISTING_FIELD_BUTTON_NEXT" | translate }}</button>
+    </div>
+</div>

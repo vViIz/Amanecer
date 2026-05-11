@@ -1,0 +1,92 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+
+.multi-select-wrapper {
+  background-color: whitesmoke;
+  border-radius: 5px;
+  width: 100%;
+  cursor: pointer;
+  position: relative;
+}
+
+
+
+
+
+.multi-select-display {
+  @include flex($justify: space-between, $align: center);
+  padding: 10px 20px;
+
+  @include responsive(thousandPx){
+    padding: 10px;
+  }
+
+
+  .labels {
+    @include flex($direction: column);
+  
+    .title {
+      @include text($size:13px, $weight:700, $uppercase:true, $line: 20px);
+    }
+
+    .selected-values{
+      @include text($size:13px, $color: grey, $line: 20px);
+      text-transform: lowercase;
+    }
+  }
+
+
+  .arrow img {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+
+
+
+
+//villágos szín kék eltüntése érintőképernyőn
+.multi-select-wrapper,
+.multi-select-display,
+.selected {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+
+
+
+.dropdown {
+  overflow: visible;
+  background: whitesmoke;
+  z-index: 10;
+  padding-bottom: 20px;
+  padding-top: 10px;
+
+  li {
+    @include flex($align: center);
+    padding: 6px 20px;
+    @include text($size:14px);
+    text-transform: lowercase;
+
+    .any-label{
+      @include flex($align: center);
+      cursor: pointer;
+    }
+
+    
+    input[type="checkbox"]:checked {
+      accent-color: $color-grayish-blue;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+      border-radius: 15px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}

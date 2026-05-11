@@ -1,0 +1,303 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+.white-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    padding: 1rem;
+    box-sizing: border-box;
+    background-color: white;
+    @include flex($align: center, $justify: center);
+    //background-color: rgb(35, 150, 150);
+    transition: all 0.6s ease-in-out;
+
+    @include responsive(tablet) {
+        padding: 0;
+        background-color: $color-grayish-blue;
+        overflow: hidden;
+
+    }
+}
+
+
+
+.white-content {
+    //background-color: pink;
+    height: 100%;
+    max-width: 300px;
+    width: 100%;
+    @include flex($direction: column, $align: center, $justify: center);
+
+    @include responsive(tablet) {
+
+        max-width: 100%;
+        //height: 100%;
+        justify-content: space-between;
+        background-color: $color-grayish-blue;
+        
+
+
+    }
+}
+
+
+
+
+.header {
+
+    .back-button,
+    .switch-link {
+        display: none;
+    }
+
+    .title {
+        @include text($size: 40px, $color: $grayish-blue, $family: $font-family-bebas, $align: left, $line: 45px);
+
+        @include responsive(tablet) {
+            font-size: 30px;
+            color: white;
+        }
+    }
+
+    .text {
+        @include text($size: 15px, $family: Arial, $align: left);
+        margin-bottom: 16px;
+        max-width: 300px;
+        //margin-top: 5px;
+
+        @include responsive(tablet) {
+            @include text($color: white, $line: 20px, $size: 14px, $align: left);
+            margin-bottom: 10px;
+            margin-top: 10px;
+            max-width: 350px;
+        }
+
+        @include responsive(mobile) {
+            max-width: 300px;
+        }
+
+    }
+
+
+
+    @include responsive(tablet) {
+        width: 100%;
+        height: 40vh;
+        min-height: 250px;
+        padding-top: calc(20px + env(safe-area-inset-top));
+        padding-right: 15px;
+        padding-bottom: 25px;
+        padding-left: 15px;
+        //padding: 30px 15px 25px 15px;
+        box-sizing: border-box;
+        @include flex($direction: column, $justify: space-between, $align: center);
+
+        .text-wrapper-on-mobile {
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .back-button {
+            display: inline;
+            width: 100%;
+            height: 35px;
+
+            button {
+                @include button($height: 35px, $width: 35px, $background: transparent);
+                padding: 0;
+
+
+                img {
+                    height: 100%;
+                    width: 100%;
+                }
+            }
+        }
+
+        .switch-link {
+            display: inline;
+
+            a {
+                @include a($hover-color: $color-azul);
+                color: $color-azul;
+                font-weight: 700;
+                font-size: 14px;
+            }
+        }
+    }
+
+    @include responsive(mobile) {
+        .text-wrapper-on-mobile {
+            max-width: 300px;
+            width: 100%;
+        }
+    }
+
+}
+
+
+
+
+.form-wrapper {
+    @include flex($direction: column, $align: center);
+    width: 300px;
+
+
+    @include responsive(tablet) {
+        flex: 1;
+        border-radius: 25px 25px 0 0;
+        background-color: $white;
+        width: 100%;
+        padding-top: 15px;
+    }
+
+    form {
+        max-width: 300px;
+        width: 100%;
+
+        @include responsive(tablet) {
+            max-width: 350px;
+            width: 100%;
+        }
+
+        @include responsive(mobile) {
+            max-width: 300px;
+            width: 100%;
+        }
+
+        .custom-input {
+            @include input();
+            margin-top: 10px;
+
+            @include responsive(tablet) {
+                @include input($width: 350px);
+            }
+        }
+
+        .password-field {
+            position: relative;
+            display: flex;
+            align-items: center;
+
+            input {
+                flex: 1;
+                padding-right: 40px;
+            }
+
+        }
+
+
+        .link {
+            @include text($size: 12px, $weight: 700, $color: $color-dark-azul);
+            margin-top: 10px;
+            cursor: pointer;
+            text-align: right;
+            width: 100%;
+            height: 40px;
+        }
+
+        .submit {
+            @include button($width: 100%, $radius: 5px);
+            margin-top: 10px;
+
+            @include responsive(tablet) {
+                border-radius: 5px;
+            }
+        }
+
+        .error {
+            @include text($size: 12px, $color: $color-red, $align: left);
+            padding-top: 3px;
+            padding-bottom: 5px;
+        }
+
+
+    }
+
+
+}
+
+
+app-social-login {
+    width: 100%;
+    //padding-bottom: 20px;
+
+    @include responsive(tablet) {
+        max-width: 300px;
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+@include responsive(tablet) {
+
+    .container.right-panel-active .sign-in-container,
+    .container.right-panel-active .sign-up-container {
+        transform: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        z-index: auto !important;
+        transition: none !important;
+    }
+}
+
+
+
+.sign-in-container {
+    left: 0;
+    width: 50%;
+    z-index: 2;
+
+
+
+}
+
+.container.right-panel-active .sign-in-container {
+    transform: translateX(100%);
+}
+
+
+
+
+
+
+.sign-up-container {
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+
+
+
+
+}
+
+.container.right-panel-active .sign-up-container {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    animation: show 0.6s;
+}
+
+
+
+@keyframes show {
+
+    0%,
+    49.99% {
+        opacity: 0;
+        z-index: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 1;
+        z-index: 5;
+    }
+}

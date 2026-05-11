@@ -1,0 +1,17 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+.container{
+    min-height: 100vh;
+    height: auto;
+
+    width: 100vw;
+    
+   
+}
+
+.header{
+    background-color: $blue;
+    background-image: $wallpaper;
+    height: 30vh;
+}

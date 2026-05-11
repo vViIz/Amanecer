@@ -1,0 +1,10 @@
+<ng-container *ngIf="apartment$ | async as apartment">
+  <app-apartment-details
+    [apartment]="apartment"
+    mode="view"
+    [canEdit]="(canEdit$ | async) ?? false"
+    (edit)="goToEdit(apartment.id)"
+    >
+  </app-apartment-details>
+</ng-container>
+

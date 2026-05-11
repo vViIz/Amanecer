@@ -1,0 +1,90 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+.footer{
+    background-color: $color-grayish-blue;
+    width: 100%;
+    min-height: 200px;
+    @include flex( $justify: center, $align: center, $gap: 20px);
+    box-sizing: border-box;
+
+    @include responsive(footer){
+        @include flex($direction:column, $align: center, $justify: center, $gap: 20px);
+        padding: 50px 20px 20px 20px;
+    }
+}
+
+
+
+
+
+.website-title{
+    @include website-title();
+}
+
+
+
+
+
+hr{
+    width: 1px;           
+    height: 80px; 
+    border: none;        
+    background-color: grey;
+
+    @include responsive(footer){
+        display: none;  
+    }
+}
+
+
+
+
+
+.menu-and-copyright-wrapper{
+    @include flex($direction: column, $gap: 12px);
+
+    @include responsive(footer){
+        @include flex($direction: column, $gap: 50px, $justify: center, $align: center);
+    }
+}
+
+
+
+
+
+.menu-items{
+    @include flex( $gap: 17px, $align: center);
+    @include list();
+        
+    a{
+        @include a($hover-color: $color-azul, $visited: white); 
+        @include text($size: 14px, $color: white, $uppercase: true); 
+
+        // routerLinkActive="active"
+        &.active{
+            color: $color-azul;
+        }    
+    } 
+
+    @include responsive(footer){
+        @include flex($gap: 10px 15px, $align: center, $wrap: wrap, $justify: center);
+    }
+
+    @include responsive(mobile){
+        max-width: 230px;
+    }
+}
+
+
+
+
+
+.copyright-text{
+    @include text($color: white, $size: 13px);
+
+    @include responsive(footer){
+        text-align: center;
+    }
+}

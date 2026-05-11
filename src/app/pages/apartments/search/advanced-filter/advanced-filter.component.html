@@ -1,0 +1,87 @@
+<form [formGroup]="form">   
+<div class="advanced-panel">
+  <div class="advanced-content">
+
+    <div class="advanced-grid">
+
+      <div class="filters-multi">
+        <div *ngFor="let value of multipleValuableFields; let i = index">
+          <app-multi-custom-select
+            [label]="value.label"
+            [options]="value.options"
+            [isOpen]="isDropdownOpen(i)"
+            [selectedValues]="form.get(value.key)?.value"
+            (selectedValuesChange)="onMultiChange(value.key, $event)"
+            (toggle)="toggleDropdown(i)" 
+          ></app-multi-custom-select> 
+        </div> 
+      </div>
+
+
+      <div class="filters-radio"  [formGroup]="featuresGroup">
+        <div class="wrapper" *ngFor="let f of radioFilters; let i = index">
+          <label class="title">{{ f.label | translate}}:</label>
+
+          <div class="radio-options">
+            <label>
+              <input type="radio" [formControlName]="f.key" [value]="false" >
+              {{`SEARCH_COMPONENT.ANY` | translate}}
+            </label>
+
+            <label>
+              <input type="radio" [formControlName]="f.key" [value]="true" >
+              {{`SEARCH_COMPONENT.YES` | translate}}
+            </label>
+          </div>
+
+        </div>
+      </div>
+ 
+
+      <div class="filters-extra">
+        
+          
+          <div class="field" [formGroup]="floorGroup">
+            <label class="title">{{`APARTMENTS.FLOOR` | translate}}</label>
+            <div class="field-row">
+              <app-custom-select
+                [options]="floorOptions"
+                [isOpen]="openSelectKey === 'floorMin'"
+                [selectedValue]="floorGroup.get('min')?.value"
+                (selectedValueChange)="onFloorChange('min', $event)"
+                (toggle)="toggleSelect('floorMin')"
+                >
+              </app-custom-select>
+
+              <app-custom-select
+                [options]="floorOptions"
+                [isOpen]="openSelectKey === 'floorMax'"
+                [selectedValue]="floorGroup.get('max')?.value"
+                (selectedValueChange)="onFloorChange('max', $event)"
+                (toggle)="toggleSelect('floorMax')"
+                >
+              </app-custom-select>
+            </div>
+          </div>
+
+          <div class="checkbox-group" [formGroup]="featuresGroup">
+            <label><input type="checkbox" formControlName="animalFriendly">{{ 'SEARCH_COMPONENT.ANIMAL_FRIENDLY' | translate }}</label>      
+            <label><input type="checkbox" formControlName="onlyWithImages">{{ 'SEARCH_COMPONENT.WITH_PHOTOS_ONLY' | translate }}</label>
+
+            <div class="reset">
+              <a (click)="onResetClick()">
+                {{ 'SEARCH_COMPONENT.CLEAR_SETTINGS' | translate }}
+              </a>
+            </div>
+
+          </div>
+      </div>           
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="cancel" type="button" (click)="closePanel()">{{ 'SEARCH_COMPONENT.CANCEL' | translate }}</button>
+    <button class="search" type="button" (click)="onSearchClick($event)">{{ 'SEARCH_COMPONENT.SEARCHING' | translate }}</button>     
+  </div>
+</div>
+</form>

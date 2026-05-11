@@ -1,0 +1,377 @@
+{
+  "MENU_ITEMS":{
+    "HOME": "Home",
+    "RENTAL_APARTMENTS": "Rental Apartments",
+    "LOGIN": "Log in",
+    "PROFILE": "Profile",
+    "FAVORITES": "Favorites",
+    "MESSAGES": "Messages",
+    "SETTINGS": "Settings",
+    "MY_LISTINGS": "My Listings",
+    "LOGOUT": "Logout",
+    "POST_LISTING": "Post listing"
+  },
+  
+  "COPYRIGHT": "© 2026 Amanacer Budapest. All rights reserved.",
+
+
+
+  "HOME_PAGE": {
+    "FIRST_SECTION":{
+      "TITLE": "One city, endless opportunities",
+      "LINK": "Go to rental listings ⟶",
+      "TEXT1": "Budapest is full of opportunities, and we make renting simple. We connect tenants and property owners on a modern, transparent, and human-centered platform—without middlemen or hidden fees. Whether you're looking for a new home or a reliable tenant, the process is fast, secure, and stress-free. Everything in one place, just a few clicks away, so renting can truly feel like a new beginning."
+     
+    },
+    
+
+    "SECOND_SECTION": {
+      "TITLE": "Our Results in Numbers",
+      "SUBTITLE": "Behind the numbers lie stories, trust, and real achievements.",
+      "STAT": {
+        "ONE": "Professional Experience",
+        "ONE_DESC": "With over fifteen years of experience in the real estate market, we provide strong local knowledge and a reliable professional background.",
+        "ONE_UNIT": "YEARS",
+
+        "TWO": "Client Satisfaction Rate",
+        "TWO_DESC": "The vast majority of our clients are satisfied with the speed, transparency, and results of our process.",
+
+        "THREE": "Successful Deals per Month",
+        "THREE_DESC": "On average, we successfully close more than seventy rental deals each month across a wide range of property types."
+      }
+    },
+
+    
+    "THIRD_SECTION": {
+      "TITLE": "Renting an Apartment in a Few Steps",
+      "LINK": "Post a Listing   ⟶",
+
+      "STEP_ONE": {
+        "STEP": "step 1",
+        "TITLE": "Log in or Register",
+        "DESCRIPTION": "Create an account in a few clicks to manage your listings and personal data securely."
+      },
+
+      "STEP_TWO": {
+        "STEP": "step 2",
+        "TITLE": "Fill in the Basic Details",
+        "DESCRIPTION": "Using a guided form, you can provide the most important information about the apartment – address, price, floor area, and other essential details."
+      },
+
+      "STEP_THREE": {
+        "STEP": "step 3",
+        "TITLE": "Complete Your Listing",
+        "DESCRIPTION": "In your profile under 'My Listings', you’ll find the apartment you created. Here you can upload photos, add descriptions, and provide additional details about the property."
+      },
+
+      "STEP_FOUR": {
+        "STEP": "step 4",
+        "TITLE": "Manage Easily",
+        "DESCRIPTION": "The listing can be edited at any time – update the price, photos, or any information to keep it up to date."
+      }
+    },
+
+
+    "FOURTH_SECTION": {
+      "TITLE": "Latest Listings",
+      "LINK": "More Rental Apartments ⟶"
+    }
+  },
+  
+  
+
+
+
+  "SEARCH_COMPONENT":{
+    "ADVANCED_LINK": "Advanced search",
+    "SEARCHING": "Search",
+
+    "LOCATION_LIMIT": "You can add up to {{ max }} locations.",
+    "CLEAR_LOCATION_LINKS": "Clear all",
+    "SELECT_A_DISTRICT": "Select a district",
+    "NO_RESULT": "No results found",
+    "SELECTED_COUNT": "{{ count }} selected",
+    "ANY": "any",
+    "YES": "yes",
+    "WITH_PHOTOS_ONLY": "With photos only",
+    "ANIMAL_FRIENDLY": "Pet-friendly",
+    "CLEAR_SETTINGS": "Clear settings",
+    "CANCEL": "cancel",
+    "DISTRICT_WITH_NUMBER": "District {{ number }}",
+    "LOCATION_TYPE": {
+      "district": "district",
+      "neighborhood": "neighborhood",
+      "street": "street"
+    }
+  },
+
+  "APARTMENTS":{
+    "LOCATION": "LOCATION",
+    "LOCATION_PLACEHOLDER": "District, neighborhood, or street",
+    "PRICE": "PRICE (k HUF)",
+    "SIZE":"SIZE (m²)",
+    "ROOM_COUNT": "ROOMS",
+  
+
+    "ELEVATOR": "elevator",
+    "BALCONY": "balcony",
+    "AIR_CONDITIONING": "A/C",
+    "ENERGY_EFFICIENT": "Energy-eff.",
+    "GARDEN_CONNECTION": "garden",
+    "BARRIER_FREE": "accessibility",
+    "FURNISHED": "furnished",
+    "ATTIC": "Attic",
+    "NUMBER_OF_FLOORS": "Number of Floors",
+    "MINIMUM_RENTAL_PERIOD": "Minimum Rental Period",
+    "COMMON_CHARGES": "Common Charges",
+    "UTILITIES": "Utilities",
+    "RENTAL_DETAILS": "Rental Details",
+    "LAYOUT": "Layout",
+    "PROPERTY_DETAILS": "Property Details",
+    "AMENITIES": "Amenities",
+
+    "FLOOR": "floor",
+    "FLOOR_WITH_NUMBER": "{{ floor }}. floor",
+    "BASEMENT": "Basement",
+    "MEZZANINE": "Mezzanine",
+    "GROUND": "Ground floor",
+    "ABOVE10":"Above 10",
+
+    "COMMON": {
+      "NOT_SPECIFIED": "Not specified",
+      "YES": "Yes / Available",
+      "NO": "No / Not available"
+    },
+
+
+
+
+    "TYPE": "Type",
+    "CONDITION": "Condition",
+    "VIEW": "View",
+    "ORIENTATION": "Orientation",
+    "PARKING": "Parking",
+    "BATHROOM_LAYOUT": "Bathroom layout",
+  
+    
+  "VIEW_TYPE": {
+    "courtyard": "Courtyard view",
+    "street": "Street view",
+    "panoramic": "Panoramic view",
+    "garden": "Garden view"
+  },
+
+  "PROPERTY_TYPE": {
+    "prefab": "Prefab house",
+    "brick": "Brick house",
+    "formwork": "Formwork house"
+  },
+
+  "BATHROOM_TYPE": {
+    "separate": "Separate bathroom",
+    "combined": "Combined bathroom",
+    "both": "Both options"
+  },
+
+   "CONDITION_TYPE": {
+    "newlyBuilt": "Newly built",
+    "likeNew": "Like new",
+    "renovated": "Renovated",
+    "goodCondition": "Good condition",
+    "averageCondition": "Average condition",
+    "needsRenovation": "Needs renovation",
+    "unfinished": "Unfinished"
+  },
+
+  "ORIENTATION_TYPE": {
+    "north": "North",
+    "northeast": "Northeast",
+    "east": "East",
+    "southeast": "Southeast",
+    "south": "South",
+    "southwest": "Southwest",
+    "west": "West",
+    "northwest": "Northwest"
+  },
+
+   "PARKING_TYPE": {
+    "courtyardSpot": "Courtyard spot",
+    "garageSpace": "Garage space",
+    "publicStreet": "Public street"
+  },
+
+  "FILTER_LABEL":{
+    "type": "Type",
+    "condition": "Condition",
+    "view": "View",
+    "orientation": "Orientation",
+    "parking": "Parking",
+    "bathroomLayout": "Bathroom layout"
+  }
+  
+  },
+
+
+
+  "APARTMENTS_COMPONENT": {
+    "TITLE": "Apartments for Rent",
+    "SUBTITLE": "{{ number }} listings found",
+
+    "ORDER": {
+      "DEFAULT": "Default sorting",
+      "PRICE_ASC": "Price: low to high",
+      "PRICE_DESC": "Price: high to low",
+      "AREA_ASC": "Floor area: small to large",
+      "AREA_DESC": "Floor area: large to small",
+      "ROOM_ASC": "Number of rooms: low to high",
+      "ROOM_DESC": "Number of rooms: high to low",
+      "SQM_PRICE_ASC": "Price per m²: low to high",
+      "SQM_PRICE_DESC": "Price per m²: high to low"
+    }
+  },
+
+  "MONTH": "mo",
+  "HUF": "HUF",
+  "NOT_SPECIFIED": "not specified",
+  "INVALID_HOUSE_NUMBER": "Please enter a valid house number. Allowed characters: numbers (1–9), dot (.), dash (-), slash (/).",
+   "PASSWORD": "Password (min. 8 characters)",
+     "PASSWORD2": "Password",
+  "PASSWORD_REPEAT": "Repeat password",
+
+  "AUTH": {
+    "FIRST_TIME_HERE": "New here?",
+    "REGISTER_INTRO": "Sign up now and start searching for a home or listing properties in Budapest!",
+    "REGISTER_BUTTON": "Sign Up",
+
+    "WELCOME_BACK": "Welcome back!",
+    "LOGIN_INTRO": "We've been expecting you! Log in and continue where you left off.",
+    "LOGIN_BUTTON": "Log In",
+
+    "FORGOT_PASSWORD": "Forgot password",
+    "FORGOT_PASSWORD_INTRO": "Enter your email address and we'll send you a link to reset your password.",
+    "SEND_BUTTON": "Send",
+    "CANCEL_BUTTON": "Cancel",
+
+    "INVALID_EMAIL": "Invalid email format",
+    "BACK_TO_LOGIN": "Back to login!",
+
+    "JOIN_US": "Join us! Fill in the details below to create your account.",
+    "ALREADY_HAVE_ACCOUNT": "Already have an account?",
+    "LOGIN_HERE": "Log in!",
+
+    "REQUIRED_FIELD": "This field is required",
+    "MIN_LENGTH_8": "At least 8 characters",
+    "PASSWORDS_NOT_MATCH": "Passwords do not match",
+
+    "LOGIN_WELCOME": "Welcome! Please enter your email and password to log in.",
+    "REGISTER_HERE": "Sign up!",
+    "NO_ACCOUNT_YET": "Don't have an account yet?",
+    "FORGOT_PASSWORD_LINK": "Forgot password?",
+
+    "OR": "or"
+  },
+
+
+
+
+
+
+
+
+
+  
+  "POST_AD": "Post listing",
+  "HOME": "Home",
+  "LOGIN": "Log in",
+  "RENTAL_APARTMENTS": "Rental Apartments",
+  "SEARCH_BUTTON": "Search",
+  "LOCATION_HINT": "District, neighborhood or street name",
+  "PRICE_HINT": "price (E HUF)",
+  "SIZE_HINT": "size",
+  "ROOMS_HINT": "rooms",
+
+  "ADD_LISTING_FORM_TITLE": "You can post your listing in minutes",
+  "ADD_LISTING_FORM_SUBTITLE": "Curious about how the ad posting process looks? ",
+  "ADD_LISTING_FORM_SUBTITLE_LINK": "Take a look at the process!",
+  "ADD_LISTING_FORM_BOTTOM_TITLE": "After posting, you can enhance your listing with photos and detailed information!",
+  "ADD_LISTING_FORM_BOTTOM_SUBTITLE": "Well-completed listings attract interested buyers faster.",
+  "ADD_LISTING_FORM_BUTTON": "Submit my listing",
+  "ADD_LISTING_FORM_FIELD_TITLE_CONTACT": "Contact",
+  "ADD_LISTING_FORM_FIELD_TITLE_ADDRESS": "Address",
+  "ADD_LISTING_FORM_FIELD_TITLE_AREA": "Area",
+  "ADD_LISTING_FORM_FIELD_TITLE_DESCRIPTION": "Description",
+  "ADD_LISTING_FORM_FIELD_TITLE_PRICE": "Price",
+
+  "LISTING_CONTACT_INFO": "Your name will not appear on the listing's public page.",
+  "LISTING_CONTACT_CHECKBOX": "Do not show in the listing",
+  "LISTING_CONTACT_CHECKBOX_LINK": "What does this mean?",
+  "LISTING_FIELD_BUTTON_NEXT": "Next",
+
+  "LISTING_ADDRESS_INFO": "You won’t be able to modify the address after submitting the listing!",
+  "LISTING_ADDRESS_CHECKBOX": "Do not show house number in the listing",
+  "LISTING_ADDRESS_CHECKBOX_INFO": "In this case, the property will be marked in the center of the provided street or square on the map.",
+
+    "LISTING_AREA_INFO": "You won’t be able to modify the floor area after submitting the listing!",
+  "LISTING_AREA_INFO_BOX_1": "Enter only the habitable area according to the title deed. If not specified there, include rooms with at least 190 cm ceiling height, suitable for long-term living, and that can be heated. Do not include open galleries, balconies, terraces, garages, or cellars.",
+  "LISTING_AREA_INFO_BOX_2": "A room must be at least 6 m², naturally lit, heated, and enclosed by walls. Open galleries, halls, enclosed balconies, or terraces do not count as rooms.",
+
+  "LISTING_PRICE_INFO": "The price will appear like this",
+
+
+  "EMAIL": "Email",
+  "LASTNAME": "Last Name",
+  "FIRSTNAME": "First Name",
+  "MOBILE": "Phone Number",
+  "DISTRICT": "District",
+  "STREET": "Street, road, square",
+  "CHOOSE_DISTRICT": "Choose a district!",
+  "NEIGHBORHOODS": "Neighborhood",
+  "CHOOSE_NEIGHBORHOODS": "Choose a neighborhood!",
+  "HOUSE_NUMBER": "House Number",
+  "SIZE": "Floor Area",
+  "ROOMS_NUMBER": "Rooms",
+  "DESCRIPTIPN_LABEL": "Describe the most important things about your property!",
+  "PRICE": "Price in HUF",
+  
+
+
+   "ERROR_REQUIRED": "This field is required!",
+  "ERROR_INVALID_NAME": "Please enter your real name.",
+  "ERROR_INVALID_PHONE": "Invalid phone number format! (e.g. +36301234567)",
+  "ERROR_DESCRIPTION_MIN_LENGTH": "Buyers care about the features of the property and the neighborhood. Please provide more details!",
+  "ERROR_PRICE_INVALID_NUMBER": "Invalid number format.",
+  "ERROR_PRICE_MIN_ONE": "Price must be at least 1 HUF/month.",
+  "ERROR_PRICE_MAX_EXCEEDED": "Price is too high.",
+  
+  "ROOM": "room",
+
+  "THOUSAND": "thousand",
+  "MILLION": " million",
+  "BILLION": "billion",
+  "QUADRILLION": "quadrillion",
+
+  
+  "MODAL_INFO_TITLE": "How does posting a listing work?",
+  "MODAL_INFO_STEP1_TITLE": "1. Basic property details and listing activation",
+  "MODAL_INFO_STEP1_TEXT": "Provide the basic details of your property and we’ll activate your listing right away so interested buyers can find it as soon as possible.",
+  "MODAL_INFO_STEP2_TITLE": "2. Our listing packages",
+  "MODAL_INFO_STEP2_TEXT": "You can choose which package you want for your listing. If you don’t select the free package, we’ll direct you to the cart to finalize your order.",
+  "MODAL_INFO_STEP3_TITLE": "3. Upload photos, detailed info, and extra services",
+  "MODAL_INFO_STEP3_TEXT": "After choosing a package, you’ll be taken to the listing management page. There, you can upload photos and floor plans, add more information about your property, and select additional services to make your listing even more effective.",
+
+
+
+
+  "MODAL_HIDE_PHONE_TITLE": "Hide phone number",
+  "MODAL_HIDE_PHONE_TEXT_1": "If you don't want your phone number to appear in the listing, interested users will only be able to contact you via message. These messages will be visible on amanecer budapest.",
+  "MODAL_HIDE_PHONE_TEXT_2": "Hiding your phone number applies only to this listing. If you'd like to hide it for your other listings as well, please make sure to set it individually for each one.",
+
+
+
+  "ANY": "any",
+  "SELECTED": "selected"
+
+
+
+
+}

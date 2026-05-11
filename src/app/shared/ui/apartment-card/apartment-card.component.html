@@ -1,0 +1,67 @@
+<div class="card" (click)="goToDetails(apartment)">
+  <div class="image">
+    <img class="flat-img" src="/img/sample.jpg">
+    <div class="decor">AMANECER</div>
+    <!--<div class="camera">
+      <img src="/icons/camera.png">
+      <div>5</div>
+    </div>-->
+    <div class="heart" (click)="toggleHeart($event)">
+      <img [src]="isFavorite ? '/icons/heart-red.png' : '/icons/heart.png'" alt="favorite icon" [class.fade]="animate"
+        (animationend)="animate = false">
+    </div>
+  </div>
+
+  <div class="info">
+    <div class="address-price">
+
+      <div class="price-text">{{apartment.price}} {{ 'HUF'| translate}}/{{ 'MONTH'| translate}}</div>
+      <div class="address">
+        <div>
+          {{ 'SEARCH_COMPONENT.DISTRICT_WITH_NUMBER' | translate:{ number: apartment.address.district } }}
+
+
+        </div>
+        <div class="street-number">
+          {{ apartment.address.street}}
+          <div *ngIf="!apartment.address.hideNumber">
+            {{ apartment.address.houseNumber}}
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+    <div class="size-room-balcony">
+      <div>
+        <img src="/icons/blueprint.png">
+        <div>{{ apartment.size }} m²</div>
+      </div>
+      <div>
+        <img src="/icons/bedroom.png">
+        <div>{{ apartment.roomCount }} db</div>
+      </div>
+      <div *ngIf="apartment.balcony">
+        <img src="/icons/balcony.png">
+        <div>{{ apartment.balconySize}} m²</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--
+<app-modal *ngIf="isInfoModalOpen" [maxWidth]="'700px'" [maxHeight]="'300px'" (closed)="isInfoModalOpen = false">
+  <div class="modal-container">
+    <div class="close-button" (click)="isInfoModalOpen = false">×</div>
+    <div class="modal-title">
+      A Hirdetés Mentése funkció használatához be kell lépned az oldalra!
+    </div>
+    <div class="modal-content">
+      <div>Elmentheted a kedvenc hirdetéseidet, így könnyebben megtalálod őket!</div>
+      <div class="modal-buttons">
+        <button (click)="goLogin()">Belépek az oldalra</button>
+      </div>
+    </div>
+  </div>
+</app-modal>-->

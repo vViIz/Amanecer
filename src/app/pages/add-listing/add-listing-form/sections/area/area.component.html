@@ -1,0 +1,85 @@
+<div class="form-section-content">
+    <form [formGroup]="group">
+        <div class="warning">
+            <img src="/icons/info.png" alt="info">
+            <div>
+                {{ "LISTING_AREA_INFO" | translate }}
+            </div>
+        </div>
+        
+                                
+        <div class="wrapper">
+            <div>
+                <div class="suffix-wrapper field">
+                    <label>{{ "SIZE" | translate }}:</label>
+                    <!-- (paste)="" : Amikor a felhasználó beilleszt valamit z adott input mezőbe, akkor meghívódik a metódus, és az esemény ($event) átadásra kerül neki. -->
+                    <input 
+                        class="input" 
+                        (focus)="areaInfoVisible = true"
+                        (blur)="areaInfoVisible = false" 
+                        formControlName="size"
+                        type="number"
+                        min="5"
+                        max="1000"
+                        (keypress)="allowDecimal($event)"
+                        (paste)="blockInvalidDecimalPaste($event)"> 
+                    <div class="suffix">m²</div>
+                    <div class="area-info-box first" *ngIf="areaInfoVisible">
+                        {{ "LISTING_AREA_INFO_BOX_1" | translate }}
+                    </div> 
+                </div>
+                <div class="error">
+                    <ng-container  *ngIf="group.get('size')?.touched">
+                        <ng-container *ngIf="group.get('size')?.hasError('required')">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                        <ng-container *ngIf="group.get('size')?.errors?.['min']">
+                            Minimum 5 m²
+                        </ng-container>
+                        <ng-container *ngIf="group.get('size')?.errors?.['max']">
+                            Maximum 1000 m²
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+
+            <div>
+                <div class="suffix-wrapper field">
+                    <label>{{ "ROOMS_NUMBER" | translate }}:</label>
+                    <input 
+                        class="input" 
+                        (focus)="roomInfoVisible = true"  
+                        (blur)="roomInfoVisible = false"  
+                        formControlName="rooms"
+                        type="number"
+                        min="1"
+                        max="20"
+                        (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonIntegerPaste($event)">
+                    <div class="area-info-box second" *ngIf="roomInfoVisible">
+                        {{ "LISTING_AREA_INFO_BOX_2" | translate }}
+                    </div>   
+                </div>
+                <div class="error">
+                    <ng-container  *ngIf="group.get('rooms')?.touched">
+                        <ng-container *ngIf="group.get('rooms')?.hasError('required')">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                        <ng-container *ngIf="group.get('rooms')?.errors?.['min']">
+                            Minimum 1 {{ "ROOM" | translate }}
+                        </ng-container>
+                        <ng-container *ngIf="group.get('rooms')?.errors?.['max']">
+                            Maximum 20 {{ "ROOM" | translate }}
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+           
+            
+        </div>
+    </form>
+
+    <div class="button-wrapper">
+        <button (click)="onNext()">{{ "LISTING_FIELD_BUTTON_NEXT" | translate }}</button>
+    </div>
+</div>

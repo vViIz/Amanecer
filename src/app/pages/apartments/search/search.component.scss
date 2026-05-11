@@ -1,0 +1,118 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+.section{
+  @include section(
+    $background: $grayish-blue, 
+    $overflow: visible,
+    $content-padding: 92px 0 0px 0,
+    $height: 250px
+    );
+
+  @include responsive(thousandPx){
+    height: 448px;
+  }
+
+
+  .content{
+    /*
+    A z-index csak akkor működik, ha az elem egy pozicionált stacking context része.
+    Ahhoz, hogy a dropdown panelnek tudjunk adni z-indexet muszáj
+    positiont adni ennek az elemeknek ami tartlamzzák őket. (alap static nem jó!)
+    */
+    position: relative;
+    z-index: 10; 
+    box-sizing: border-box;
+  }  
+}
+
+
+
+
+
+
+
+
+.links{
+  @include flex($justify: space-between);
+  @include a($hover-color: white, $visited: white);
+  @include text(
+    $color: white, 
+    $size: 13px,
+    $uppercase: true,
+    $line: 22px
+    );
+
+  .clear-link{
+    color: $color-red;
+  }
+}
+
+.advanced-link{
+  @include a($hover-color: white, $visited: white);
+  @include text(
+    $color: white, 
+    $size: 13px,
+    $uppercase: true,
+    $line: 22px
+    );
+}
+
+
+
+
+
+
+
+
+.dropdown-panel {
+  transform-origin: top;
+  transform: scaleY(0.85);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease-out;
+
+  &.open {
+    transform: scaleY(1); // 100%-os magasság, a panel teljesen lenyílt.
+    opacity: 1; //újra látszik
+    pointer-events: auto; // újra kattintható
+    z-index: 15;
+  }
+
+  /*
+  transform-origin: top;
+  Megmondja, hogy a transform, honnan induljon. Felül rügzül, lefele nyíilik ki
+
+  transform: scaleY(0.85);
+  A transform vizuálisan torzítja az elemet. scaleX, scaleY, scale
+  A scaleY(0.85) azt jelenti, hogy a panel zárt állapotban kissé összenyomva van 
+  függőlegesen, így amikor scaleY(1)-re animáljuk, természetesen és simán „lenyílik” 
+  felülről lefelé.
+  scaleY(0) estén villoghat, ugrálhat az animáció!
+
+  opacity: 0;
+  Nem látszik, de ott van a DOM-ban.
+
+  pointer-events: none;
+  A zárt panel, nem kattintható. A láthatatlan div nem blokolja az oldalt.
+
+  transition
+  A transition azt mondja a böngészőnek: Ha ez a CSS tulajdonság megváltozik,
+  ne azonnal, hanem folyamatosan változzon.
+
+  transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+  transform a tulajdonság ami animálódik (pl.: scaleY, translateY)
+  0.25 másodperc alatt nyílik ki.
+  cubic-bezier(0.4, 0, 0.2, 1) az animáció mozgásgörbéje. 
+  Megmondja hogyan gyorsul és lasul az animáció.
+
+  opacity 0.2s ease-out;
+  Az átlátszóság animálódik (0 -> 1)
+  0.2, picit gyorsabb mint a transform 0.25, emiatt előbb megjelenik,
+  majd teljesen kinyílik.
+  ease-out : gyors indulás, lassú megállás.
+  */
+}

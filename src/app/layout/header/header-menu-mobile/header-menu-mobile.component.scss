@@ -1,0 +1,32 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+
+.menu-items{
+    @include flex($direction: column, $gap:17px, $align: center);
+    margin-bottom: 100px;
+    @include list();
+
+    
+
+    .mobile-profile-menu {
+        //@include flex($direction: column, $gap: 17px, $align: center);
+        margin-top: -17px;
+
+       
+    }
+}
+
+
+
+
+   
+a{
+    @include a($hover-color: $color-azul, $visited: white); 
+    @include text($size: 16px, $color: white, $uppercase: true); 
+   
+    &.active{
+        color: $color-azul;
+    }    
+}        

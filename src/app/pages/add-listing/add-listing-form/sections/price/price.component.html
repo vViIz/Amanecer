@@ -1,0 +1,40 @@
+<div class="form-section-content">
+    <form [formGroup]="group">
+        <div class="wrapper">
+            <div class="field-and-error">
+                <div class="field suffix-wrapper">
+                    <label>{{ "PRICE" | translate }}:</label>
+                    <input formControlName="price" class="input"  (keypress)="allowOnlyDigits($event)" maxlength="19"
+                         (paste)="blockNonIntegerPaste($event)">  
+                    <div class="suffix">{{ "HUF" | translate }}/{{ "MONTH" | translate }}</div>
+                </div>
+                <div class="error">
+                    <ng-container *ngIf="group.get('price')?.touched">
+                        <ng-container *ngIf="group.get('price')?.hasError('required')">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                        <ng-container *ngIf="group.get('price')?.hasError('invalidNumber')">
+                            {{ "ERROR_PRICE_INVALID_NUMBER" | translate }}
+                        </ng-container>
+                        <ng-container *ngIf="group.get('price')?.hasError('minOne')">
+                            {{ "ERROR_PRICE_MIN_ONE" | translate }}
+                        </ng-container>
+                        <ng-container *ngIf="group.get('price')?.hasError('maxExceeded')">
+                            {{ "ERROR_PRICE_MAX_EXCEEDED" | translate }}
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+           
+        
+                                
+            <div class="info-peach">
+                {{ "LISTING_PRICE_INFO" | translate }}: {{ formattedPrice }}
+            </div>
+        </div>
+        
+    </form>
+    <div class="button-wrapper">
+        <button (click)="onNext()">{{ "LISTING_FIELD_BUTTON_NEXT" | translate }}</button>
+    </div>
+</div>

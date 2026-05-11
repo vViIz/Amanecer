@@ -1,0 +1,58 @@
+<div class="section">
+  <div class="content search-content">
+    <app-search-bar 
+      [form]="searchFieldsForm" 
+      #searchBar
+      (search)="onSearch()"
+      [search$]="search$"
+      >
+    </app-search-bar>
+
+    <div class="links">
+      <a (click)="openAdvanced($event)" class="advanced-link" >
+        {{ `SEARCH_COMPONENT.ADVANCED_LINK` | translate }}
+      </a>
+
+      <a (click)="resetAllFilters()" class="clear-link" >
+        {{ 'SEARCH_COMPONENT.CLEAR_SETTINGS' | translate }}
+      </a>
+    </div>
+   
+   
+    <div
+      class="dropdown-panel"
+      [class.open]="dropdownOpen"
+      [ngStyle]="dropdownStyle"
+      >
+      <app-advanced-filter 
+        [form]="advancedForm" 
+        (search)="onSearch()" 
+        (close)="closeAdvanced()"
+        (resetAll)="resetAllFilters()"
+        >
+      </app-advanced-filter>
+    </div>
+  </div>
+</div>
+    
+
+<!-- 
+A panel apró ugrálása miatt (pozició újraszámláls) nem tökéletes megoldás
+<ng-template 
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="detailsOpen"
+  (overlayOutsideClick)="detailsOpen = false"
+  cdkConnectedOverlayWidth="1200px"
+  [cdkConnectedOverlayPositions]="[{
+    originX: 'start',
+    originY: 'top',
+    overlayX: 'start',
+    overlayY: 'top'
+  }]"
+  [cdkConnectedOverlayLockPosition]="true"
+  [cdkConnectedOverlayOffsetY]="-13" 
+  [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
+  >
+</ng-template>
+-->

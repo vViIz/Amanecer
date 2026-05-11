@@ -1,0 +1,8 @@
+<button class="close-btn" (click)="close.emit()" [style.width.px]="size" [style.height.px]="size">
+  <img 
+    [src]="color === 'dark' ? '/icons/close-dark.png' : '/icons/close-light.png'"
+    [style.width.px]="size"
+    [style.height.px]="size"
+    alt="Close"
+  />
+</button>

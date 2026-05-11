@@ -1,0 +1,35 @@
+@use '../shared.scss' as *;
+@use "mixins" as *;
+@use "variables" as *;
+
+
+
+.area-info-box {
+  position: absolute;
+  bottom: 100%; // input fölé kerül
+  left: 125px;
+  transform: translateY(-5px);
+  background-color: $blue;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 380px;
+  box-sizing: border-box;
+  transition: opacity 0.3s ease;
+    
+  @include text($size: 12px, $color: $white);
+
+  &.first{
+    min-height: 120px;
+  }
+
+  &.second{
+    min-height: 90px;
+  }
+
+  @include responsive(listing){
+    left: 0px;
+    right: 0;
+    max-width: 100%;
+  }
+  
+}

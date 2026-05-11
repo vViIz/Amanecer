@@ -1,0 +1,83 @@
+<div class="white-container sign-up-container">
+    <div class="white-content">
+
+
+        <div class="header">
+            <div class="back-button">
+                <button (click)="onClose()"><img src="/icons/close.png" alt="Close"></button>
+            </div>
+            <div class="text-wrapper-on-mobile">
+                <div class="title">{{"AUTH.REGISTER_BUTTON" | translate}}</div>
+                <div class="text">
+                    {{"AUTH.JOIN_US" | translate}}
+                </div>
+                <div class="text switch-link">{{"AUTH.ALREADY_HAVE_ACCOUNT" | translate}} <a (click)="notifyParent($event)" > {{"AUTH.LOGIN_HERE" | translate}}</a></div>
+            </div>     
+        </div>
+
+
+        <div class="form-wrapper">
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                <div>
+                    <input 
+                        class="custom-input" 
+                        id="email"
+                        formControlName="email" 
+                        type="email" 
+                        [placeholder]=" 'EMAIL' | translate"/>
+                    <div class="error-msg" *ngIf="email?.invalid && ( email?.touched || submitted)">
+                        <small *ngIf="email?.errors?.['required']">{{"AUTH.REQUIRED_FIELD" | translate}}</small>
+                        <small *ngIf="email?.errors?.['email']">{{"AUTH.INVALID_EMAIL" | translate}}</small>
+                    </div>
+                </div>
+                <div>
+                    <div class="password-field">
+                        <input 
+                            class="custom-input" 
+                            id="password" 
+                            formControlName="password"
+                            [type]="showPassword ? 'text' : 'password'" 
+                            [placeholder]=" 'PASSWORD' | translate"/>
+                        <app-password-toggle  
+                            *ngIf="registerForm.get('password')?.value?.length > 0" 
+                            [(isVisible)]="showPassword">
+                        </app-password-toggle>
+                    </div>
+                    <div class="error-msg" *ngIf="password?.invalid && ( password?.touched || submitted)">
+                        <small *ngIf="password?.errors?.['required']">{{"AUTH.REQUIRED_FIELD" | translate}}</small>
+                        <small *ngIf="password?.errors?.['minlength']">{{"AUTH.MIN_LENGTH_8" | translate}}</small>
+                    </div>
+                </div>
+                <div>
+                    <div class="password-field">
+                        <input  
+                            class="custom-input" 
+                            id="repassword" 
+                            formControlName="repassword"
+                            [type]="showRePassword ? 'text' : 'password'" 
+                            [placeholder]=" 'PASSWORD_REPEAT' | translate" />
+                        <app-password-toggle 
+                            *ngIf="registerForm.get('repassword')?.value?.length > 0" 
+                            [(isVisible)]="showRePassword">
+                        </app-password-toggle>
+                    </div>
+                    <div class="error-msg" *ngIf="repassword?.invalid && ( repassword?.touched || submitted)">
+                        <small *ngIf="repassword?.errors?.['required']">{{"AUTH.REQUIRED_FIELD" | translate}}</small>
+                    </div>
+                    <div class="error-msg" *ngIf="(repassword?.touched || submitted) &&  repassword?.value?.length > 0  &&  registerForm.errors?.['notMatching']">
+                        <small>{{"AUTH.PASSWORDS_NOT_MATCH" | translate}}</small>
+                    </div>
+                    
+                </div>
+
+                <button class="submit" type="submit">{{"AUTH.REGISTER_BUTTON" | translate}}</button>
+                
+                <div class="error-msg firebase-error" *ngIf="firebaseError">
+                    {{ firebaseError }}
+                </div>
+            </form>
+
+            <!--<app-social-login></app-social-login>-->
+        </div>
+    </div>
+</div>

@@ -1,0 +1,168 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+.pur{
+    height: 90px;
+    //background-image: $wallpaper2;
+    width: 100%;
+    top:0;
+    background-color: white;
+}
+
+
+
+
+
+.section{
+    min-height: 100vh;
+    max-height: auto;
+    height: 100%;
+    width: 100%;
+
+    background-color: whitesmoke;
+    //background-image: $wallpaper2;
+    //background-image: url('/img/forest.jpg');
+    ///background-size: cover; 
+    //background-repeat: no-repeat;
+}
+
+
+
+
+
+.content{
+    height: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 100px 30px 100px 30px;
+    box-sizing: border-box;
+
+    @include responsive(tablet){
+        padding: 100px 10px;
+    }
+}
+
+
+
+
+
+.title{
+    @include text($uppercase:true,  $size: 40px, $align:center, $color: black, $line: 33px, $family: $font-family-bebas);
+    
+    @include responsive(tablet){
+        font-size: 30px;
+        margin: 0 15px;
+    }
+}
+
+.subtitle{
+    @include text($align:center, $size: 16px, $line: 22px, $family: $font-family);
+    margin: 8px 15px 0 15px;
+}
+
+
+a{
+    @include link($size: 16px, $color: $color-dark-azul);
+    font-weight: 400;
+}
+
+
+
+
+
+.section-buttons{
+    @include flex($direction:column, $align: center, $gap: 15px);
+    margin: 100px 0 100px 0;
+    
+    .section-button{
+        @include flex($direction: column, $justify: center);
+
+        width: 100%;
+        min-height: 90px;
+        max-height: auto;
+        height: 100%;
+        border-radius: 5px;
+
+        padding: 10px 45px 10px 30px;
+        box-sizing: border-box;
+
+        background-color: white;
+        box-shadow: 0 0 8px rgb(0, 0, 0, 0.3);
+
+      
+        &.active{
+            padding: 30px 30px;  
+        }
+
+
+        .header{
+            @include flex($align: center, $justify: space-between);
+            min-height: 70px;
+            box-sizing: border-box;
+
+            img{
+                width: 50px;
+                height: 50px;
+            }
+
+            .header-title-wrapper{
+                @include flex($align: center, $gap: 20px);
+                @include text($uppercase: true, $weight: 700, $size: 14px, $color: $black);
+
+                &.active{
+                    @include text($align:center, $size: 16px, $weight: 700, $color: $black);
+                    margin-bottom: 30px;
+                }
+            }
+
+            .down-arrow{
+                img{
+                    width: 20px;
+                    height: 20px;
+                }
+            } 
+        }
+
+        .form-section {
+            transition: max-height 0.3s ease;
+        }
+    }
+}
+
+
+
+
+
+.success-message{
+    @include flex($align: center, $direction: column, $gap: 30px);
+
+    div{
+        div:first-of-type {
+            font-weight: 700;
+            
+        }
+
+        div:last-of-type{
+            margin-top: 5px;
+            
+        }
+    }
+
+    button{
+        @include button($width:250px, $height: 45px,  $radius: 5px, $background: $light-olive);    
+    } 
+}
+
+
+
+
+
+.modal-container{
+    @include custom-modal();
+
+}
+
+
+
+
+

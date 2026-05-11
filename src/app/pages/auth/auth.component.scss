@@ -1,0 +1,162 @@
+@use "mixins" as *;
+@use "variables" as *;
+@use './auth-common' as *;
+
+
+.container {
+    position: relative; //alap az absolute pozícionált gyerekeihez (blue/white-container)
+    width: 100%;
+    height: 100%;
+    min-height: 550px;
+    z-index: 2000;
+
+    @include responsive(tablet){
+        width: 200%;
+    }
+}
+
+
+/*
+Ha a .conatiner 100% szélessége 1000px-t jelentene, akkor 
+left: 50% => 500px-től indul
+width: 50% => 500px széles
+*/
+
+.blue-container{
+    position: absolute;
+    top: 0;
+    left: 50%; // ha bal oldalt indulna a kék panel => left: 0
+    width: 50%; // a blue-konténer saját szélessége
+    height: 100%;
+    overflow: hidden; 
+    transition: transform 0.6s ease-in-out; // a váltás ne hirtelen történjen, hanem legyen egy szép csúszó animáció
+    z-index: 100;
+
+    @include responsive(tablet){
+        display: none;
+    }
+}
+
+
+
+
+
+.container.right-panel-active .blue-container {
+    /*
+    Toljuk el a blue-konténert a saját szélességének 100%-ával balra
+    Ha bal oldalt indulna a kék panel => translateX(+100%) jobbra
+    */
+    transform: translateX(-100%); 
+}
+
+
+
+
+
+.blue-content{
+    background-color: $grayish-blue;
+    //background-image: $wallpaper;
+    color: white;
+
+    position: relative; // a gyerek elemek (.blue-panel) pozicionálhatók legyenek abszolút módon az ő tartományán belü
+    height: 100%;
+
+    /*
+    A .blue-content kétszer olyan széles, mint a szülő konténer (.blue-container, ami 50% széles a teljes .container-hez képest).
+    Mert a .blue-content két külön "panelt" tartalmaz.
+    A fenti példát nézve 500px + 500px => .blue-content szélessége 1000px
+    Egyszerre csak egyik fele látszik, a másik el van tolva, és animációval váltogatjuk.
+    Alapállapot, letf: 0 esetén, 500px-nél kezdődik
+    */
+    width: 200%;    
+
+    /*
+    left: alap, pozíció, nem naimálható, fix helyzet. Ezzel állítjuk be az induló nézetet (meylik felét látjuk)
+    transform: translateX(...) : animálható változás az alaphoz képest 
+    A blue-container olyan mint egy mozivászon ami fix, és a blue-content pedig a filmszalag amit mozgatunk jobbra-balra alatta.
+    Jelen esetben bal oldalt van a belépés, jobb oldalt a regisztráció.
+    Nekünk a regsizrtációt kell látnunk => eltoljuk -100%-al (500px mivel 200% az 1000px)
+    */
+    left: -100%;
+
+    /*
+    Ha nem adnád meg az alapállapotban a transform: translateX(0) értéket, akkor:
+    a böngésző nem tudná, honnan indítsa a transition animációt, amikor aktiválod a .right-panel-active osztályt.
+    az animáció nem lenne sima, vagy akár nem is történne meg (a kezdő és végállapot hiánya miatt).
+    */
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+
+
+
+
+.container.right-panel-active .blue-content {
+    /*
+    Itt már abból indulunk ki, hogy a kék panel bal oldalához képest ez a "film szalag" el van tolva -100%-ot.
+    Ha nem csinálnák semmi a regisztráció rész látszódna bal odlalt => nekünk a bejelentekzés kell.
+    Tehát eltoljuk jobbra a .blue-content saját szélességének (1000px) a 50%-val, azaz 500px-el
+    */
+    transform: translateX(50%);
+}
+
+
+
+
+
+// Ez kvázi a film szalagon lévő egy-egy képkocka, mindegyik 50% széles, vagyis pontosan a fele a teljes szalagnak. 
+.blue-panel{
+    position: absolute;
+    top: 0;
+    @include flex($align:center, $justify: center, $direction: column);
+    height: 100%;
+    width: 50%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+    
+
+    .text{
+        @include text($size:15px, $color: $color-azul, $line: 20px, $align: center);
+        width: 300px;
+       
+    }
+
+    button{
+        @include button($width: 300px, $height: 35px, $radius: 5px, $background: white, $color: $grayish-blue);
+        margin-top: 40px; 
+    }
+
+    .title{
+        @include text($size: 40px, $family: $font-family-bebas, $color: white, $align: center);
+        width: 300px;
+    }
+
+}
+
+
+
+
+
+/*
+Ezek kisebb elcsúszásokat hoznak létre (±20%) a paneleknek, hogy dinamikusabbnak tűnjön a nézetváltás.
+Olyan hatást kellt mintha a alapszöveg mindig kicsúszna az ellentétes irányba, az új szöveg meg becsúszna az ellentétes irányból.
+*/
+.slide-left{
+    transform: translateX(-20%); //Alapállapotban: -20% elcsúsztatás → kicsit balra eltolva van, mintha „készülne” kicsúszni.
+}
+
+.container.right-panel-active .slide-left {
+    transform: translateX(0); //visszacsúszik középre.
+}
+
+.slide-right{
+    right: 0;
+    transform: translateX(0); //alapállapotban nincs eltolva
+}
+
+.container.right-panel-active .slide-right {
+    transform: translateX(20%); //jobbra csúszik 20%-al
+}
+
+

@@ -1,0 +1,124 @@
+
+  <div class="apartment-page">
+
+    <div class="text-strip dark">
+      <span *ngFor="let i of [].constructor(18)">
+        Amanecer
+      </span>
+    </div>
+
+    <div class="section">
+      <div class="content">
+
+        <!--
+        <div class="top-bar">
+          <button type="button" *ngIf="canEdit && mode === 'view'" (click)="editClicked()">
+            Szerkesztés
+          </button>
+        </div>-->
+
+
+
+        <div class="header">
+          <div class="address">
+            <div class="title">Budapest {{ 'SEARCH_COMPONENT.DISTRICT_WITH_NUMBER' | translate:{ number: apartment.address.district } }}</div>
+            <div class="subtitle">{{apartment.address.neighborhood}} | {{apartment.address.street}}
+              {{ !apartment.address.hideNumber ? apartment.address.houseNumber : '' }}
+            </div>
+          </div>
+
+
+          <!--
+          <div class="icons">
+            <div class="heart">
+              <img src='/icons/h.png' alt="favorite icon">
+            </div>
+
+            <div class="heart">
+              <img src='/icons/share.png' alt="favorite icon">
+            </div>
+
+            <div class="heart">
+              <img src='/icons/file.png' alt="favorite icon">
+            </div>
+          </div>-->
+        </div>
+
+
+
+        <div class="apartment">
+          <div class="main">
+
+            <div class="images">
+              <img src='/img/sample.jpg' class="main-img">
+              <img class="no-img" src='/img/sample2.jpg'>
+              <img class="no-img" src='/img/sample3.jpg'>
+            </div>
+
+            <div class="desc">
+              <div class="title">{{ 'ADD_LISTING_FORM_FIELD_TITLE_DESCRIPTION' | translate}}</div>
+              <div class="text">{{apartment.description}}</div>
+            </div>
+
+
+            <div class="tabs">
+              <div class="tab-headers">
+                <button type="button" *ngFor="let tab of tabs; let i = index" [class.active]="activeTabIndex === i"
+                  (click)="setTab(i)">
+                  {{ tab.label | translate }}
+                </button>
+              </div>
+
+
+
+              <div class="tab-content">
+
+
+                <div class="vmi" *ngFor="let field of activeTab.fields; trackBy: trackByField">
+                  <span>{{ field.label | translate }}:</span>
+
+                  <!-- View mód -->
+                  <ng-container *ngIf="mode === 'view'">
+                    <span [class.has-value]="hasValue(apartment[field.key])"
+                      [class.no-value]="!hasValue(apartment[field.key])">
+                      {{ hasValue(apartment[field.key]) ? apartment[field.key] : 'NOT_SPECIFIED' | translate }}
+                    </span>
+                  </ng-container>
+
+
+                  <!-- Edit mód -->
+                  <ng-container *ngIf="mode === 'edit'" [ngSwitch]="field.type">
+                    <!-- NUMBER -->
+                    <input *ngSwitchCase="'number'" type="number" [formControlName]="field.key" />
+
+                    <!-- BOOLEAN -->
+                    <app-custom-select *ngSwitchCase="'boolean'" [options]="booleanOptions"
+                      [selectedValue]="form.get(field.key)?.value"
+                      (selectedValueChange)="form.get(field.key)?.setValue($event)"
+                      [isOpen]="openSelectKey === field.key" (toggle)="toggleSelect(field.key)">
+                    </app-custom-select>
+
+                    <!-- ENUM -->
+                    <app-custom-select *ngSwitchCase="'select'" [options]="field.options ?? []"
+                      [selectedValue]="form.get(field.key)?.value"
+                      (selectedValueChange)="form.get(field.key)?.setValue($event)"
+                      [isOpen]="openSelectKey === field.key" (toggle)="toggleSelect(field.key)">
+                    </app-custom-select>
+                  </ng-container>
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+
+
+
+          <div class="sidebar">
+            ...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+

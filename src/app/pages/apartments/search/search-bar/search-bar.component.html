@@ -1,0 +1,198 @@
+<form [formGroup]="form">   
+  <div class="search-bar" #searchBar [class.active]="activeIndex !== null">
+    <div 
+      class="dropdown-panel" 
+      [class.open]="dropdownOpen" 
+      [ngStyle]="dropdownStyle"
+      >
+      <div class="dropdown-content" *ngIf="!isSuggesting">
+        <div class="location-tags"  *ngIf="locationTags.length > 0">
+          <span class="tag" *ngFor="let tag of locationTags; let i = index">
+            <span class="tag-text">
+              <ng-container *ngIf="tag.type === 'district'; else rawTag">
+                {{ getDistrictLabel(tag.value) }}
+              </ng-container>
+
+              <ng-template #rawTag>
+                {{ tag.value }}
+              </ng-template>
+            </span>
+            <button type="button" (click)="removeLocationTag(i)">X</button>
+          </span>
+        </div>
+
+        <div class="clear-tags" *ngIf="locationTags.length >= 8">
+          <div
+            class="location-limit"
+            *ngIf="isLocationLimitReached"
+          >
+            {{ 'SEARCH_COMPONENT.LOCATION_LIMIT' | translate:{ max: MAX_LOCATION_TAGS } }}
+          </div>
+          <a (click)="clearAllLocationTags()" class="clear-link">
+            
+           
+            <span>{{ 'SEARCH_COMPONENT.CLEAR_LOCATION_LINKS' | translate }}</span>
+          </a>
+        </div>
+
+        <div class="district-text">
+          {{ 'SEARCH_COMPONENT.SELECT_A_DISTRICT' | translate }}
+        </div>
+
+        <div class="district-list">
+          <div class="district" *ngFor="let d of districtOptions">
+            <input
+              type="checkbox"
+              [checked]="isDistrictSelected(d)"
+              [disabled]="isDistrictDisabled(d)" 
+              (change)="toggleDistrict(d)"
+              
+            />
+            <label>
+              <span class="full">{{ d.labelKey! | translate : { number: d.value }  }}</span>
+              <span class="short">{{ d.value }}.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      
+
+      <div *ngIf="isSuggesting">
+
+        <div class="location-suggestions" *ngIf="filteredOptions.length > 0">
+          <div
+            class="suggestion"
+            #optionItem
+            *ngFor="let option of filteredOptions; let i = index"
+            [class.active]="i === activeOptionIndex"
+            (mousemove)="onOptionHover(i)"
+            (click)="selectLocation(option)"
+          >
+            
+            <span class="value">
+              <ng-container *ngIf="option.type === 'district'; else rawValue">
+                {{ getDistrictLabel(option.value) }}
+              </ng-container>
+
+              <ng-template #rawValue>
+                {{ option.value }}
+              </ng-template>
+            </span>
+            <span class="type"> {{ ('SEARCH_COMPONENT.LOCATION_TYPE.' + option.type) | translate }}</span>
+          </div>
+        </div>
+
+        
+        <!-- KERESÉS FOLYAMATBAN -->
+        <div class="searching" *ngIf="isSearching && filteredOptions.length === 0">
+          {{ 'SEARCH_COMPONENT.SEARCHING' | translate }}...
+        </div>
+
+        <div class="no-result" *ngIf="showNoResult">
+          {{ 'SEARCH_COMPONENT.NO_RESULT' | translate }}
+        </div>
+      </div>
+    </div>
+
+
+    <ng-container *ngFor="let field of fields; let i = index">
+      <div
+        class="search-field"
+        [class.active]="activeIndex === i"
+        [class.last]="field.hasButton"
+        [class.alt]="i % 2 === 1"
+        [class]="'flex-' + field.flex"
+        (mouseenter)="setHover(i)"
+        (mouseleave)="setHover(null)"
+        (click)="setActive(i)"
+        >
+        <div class="wrapper">
+          <label>{{field.label | translate}}</label>
+
+          <ng-container *ngIf="activeIndex === i; else display">
+            <!-- TEXT 
+            Itt az input az nem formControl, hanem csak egy "átmeneti szerekesztő" a tag-eket illetően
+            -->
+            <input
+              *ngIf="field.type === 'text'"
+              #fieldInput
+              type="text"
+              placeholder="{{ `APARTMENTS.LOCATION_PLACEHOLDER` | translate}}"
+              [value]="locationInput"
+               (input)="onLocationInput($event)"
+              (keydown)="onLocationKeyDown($event)"
+              (click)="$event.stopPropagation()"
+            />
+
+            <!-- RANGE -->
+            <div *ngIf="field.type === 'range'" class="min-max">
+              <input
+                #fieldInput
+                type="text" 
+                appNumericMax4
+                inputmode="numeric"
+                [formControl]="getControl(field.key, 'min')"
+                placeholder="min."
+                (click)="$event.stopPropagation()"
+                (blur)="checkSwap(field.key)"
+                (keydown.enter)="onRangeEnter($event, field.key)"
+              />
+              <span>-</span>
+              <input
+                #fieldInput
+                type="text"
+                appNumericMax4
+                inputmode="numeric"
+                [formControl]="getControl(field.key, 'max')"
+                placeholder="max."
+                (click)="$event.stopPropagation()"
+                (blur)="checkSwap(field.key)"
+                (keydown.enter)="onRangeEnter($event, field.key)"
+              />
+            </div>
+
+          </ng-container>
+
+          <ng-template #display>
+            <div class="display-wrapper">
+              <div class="display-text">
+                {{ getFieldDisplayText(field) | translate}}
+              </div>
+            </div>
+          </ng-template>
+
+        </div>
+
+        <div *ngIf="field.hasButton" class="search-btn">
+          <button
+            [ngClass]="{
+              expanded: activeIndex !== null,
+              collapsed: activeIndex === null
+            }"
+             (click)="onSearchClick($event)"
+             type="button"
+          
+          >
+            <img class="icon-absolute" src="/icons/magnifier.png">
+            <img class="icon-static" src="/icons/magnifier.png">
+            <span>{{ 'SEARCH_COMPONENT.SEARCHING' | translate }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        *ngIf="i < fields.length - 1"
+        class="separator"
+        [class.hidden]="
+          hoverIndex === i ||
+          hoverIndex === i + 1 ||
+          activeIndex === i ||
+          activeIndex === i + 1
+        "
+      ></div>
+    </ng-container>
+
+    <div class="active-highlight" [ngStyle]="highlightStyle"></div> 
+
+  </div>
+</form> 

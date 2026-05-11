@@ -1,0 +1,34 @@
+<ul class="menu-items">
+  <ng-container *ngFor="let item of menuItems">
+    <li *ngIf="!item.children">
+      <!-- HOME, RENTAL APARTMENT, POST LISTING -->
+      <a *ngIf="item.path" [routerLink]="item.path" routerLinkActive="active">
+        {{ item.label | translate }}
+      </a>
+
+      <!-- LOGIN -->
+      <a *ngIf="item.outlet" [routerLink]="[item.outlet]">
+        {{ item.label | translate }}
+      </a>
+
+      <!-- HU -->
+      <a *ngIf="item.action" (click)="this.switchLanguage.emit()">
+        {{currentLang}}
+      </a>
+
+      <!-- PROFILE
+    <div *ngIf="item.children" class="mobile-profile-menu">
+      
+      |slice:start:end
+      Enélkül, bekerül a DOM-ba az ötödik üres li is, és megjelníti utána a plusz 15px gap-ot feleslegesen
+      Az utolsó két elem megjelentése csak: | slice:-2 
+      
+      <li *ngFor="let child of item.children | slice:0:4">
+        <a *ngIf="child.path" [routerLink]="child.path" routerLinkActive="active">{{ child.label | translate }}</a>
+      </li>
+    </div>-->
+
+    </li>
+  </ng-container>
+
+</ul>

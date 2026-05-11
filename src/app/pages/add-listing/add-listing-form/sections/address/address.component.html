@@ -1,0 +1,102 @@
+<div class="form-section-content">
+    <form [formGroup]="group">
+        <div class="warning">
+            <img src="/icons/info.png" alt="info">   
+            <div>{{ "LISTING_ADDRESS_INFO" | translate }}</div>
+        </div>
+
+        <div class="wrapper">
+            <div>
+                <div class="field">
+                    <label>{{ "DISTRICT" | translate }}:</label>
+                    <div class="custom-select">
+                        <select class="input" formControlName="district">
+                            <option value="null" disabled selected>-- {{ "CHOOSE_DISTRICT" | translate }} --</option>
+                            <option *ngFor="let d of allDistricts" [value]="d">{{ d }}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="error">
+                    <ng-container *ngIf="group.get('district')?.touched">
+                        <ng-container *ngIf="group.get('district')?.hasError('required')">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                    </ng-container>  
+                </div>
+            </div>
+
+            <div>
+                <div class="field">
+                    <label>{{ "NEIGHBORHOODS" | translate }}:</label>
+                    <div class="custom-select">
+                        <select class="input" formControlName="neighborhood">
+                            <option value="null" disabled selected>-- {{ "CHOOSE_NEIGHBORHOODS" | translate }} --</option>
+                            <option *ngFor="let n of allNeighborhoods" [value]="n">{{ n }}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="error">
+                    <ng-container *ngIf="group.get('neighborhood')?.touched">
+                        <ng-container *ngIf="group.get('neighborhood')?.hasError('required')">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+
+            <div>
+                <div class="field street">
+                    <label>{{ "STREET" | translate }}:</label>
+                    <input formControlName="street" class="input"  (focus)="onStreetFocus()"  autocomplete="off" maxlength="40">  
+                    <ul class="dropdown" *ngIf="showStreetDropdown">
+                        <li *ngFor="let street of streetSuggestions"
+                            (click)="selectStreet(street)">
+                            {{ street }}
+                        </li>
+                    </ul> 
+                </div>
+                <div class="error">
+                    <ng-container  *ngIf="group.get('street')?.touched">
+                        <ng-container *ngIf="group.get('street')?.hasError('required')">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+
+            <div> 
+                <div class="field">
+                    <label>{{ "HOUSE_NUMBER" | translate }}:</label>
+                    <input formControlName="number" class="input" maxlength="6"> 
+                </div>
+                <div class="error">
+                    <ng-container  *ngIf="group.get('number')?.touched">
+                        <ng-container *ngIf="group.get('number')?.hasError('required'); else houseNumberError">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                        <ng-template #houseNumberError>
+                            <div *ngIf="group.get('number')?.hasError('invalidHouseNumber')">
+                                {{ 'INVALID_HOUSE_NUMBER' | translate }}
+                                <!--{{ group.get('number')?.errors?.['invalidHouseNumber']?.message }}-->
+                            </div>
+                        </ng-template>
+                    </ng-container>
+                </div>
+            </div>
+            
+            <div class="checkbox">
+                <input type="checkbox" formControlName="hideNumber"/>
+                <div class="checkbox-text">
+                    <div class="info-black">{{ "LISTING_ADDRESS_CHECKBOX" | translate }}</div>
+                    <div class="info-peach">
+                        {{ "LISTING_ADDRESS_CHECKBOX_INFO" | translate }}
+                    </div>
+                </div>
+            </div>                    
+        </div>
+    </form>
+
+    <div class="button-wrapper">
+        <button (click)="onNext()">{{ "LISTING_FIELD_BUTTON_NEXT" | translate }}</button>
+    </div>
+</div>

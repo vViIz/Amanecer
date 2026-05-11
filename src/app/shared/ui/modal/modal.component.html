@@ -1,0 +1,5 @@
+<div class="backdrop" (click)="close()">
+  <div class="modal" [ngStyle]="{maxWidth: maxWidth, maxHeight: maxHeight }" (click)="$event.stopPropagation()">
+    <ng-content></ng-content>
+  </div>
+</div>

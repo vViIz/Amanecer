@@ -1,0 +1,341 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+
+
+.apartment-page {
+  padding-top: 100px;
+
+  .section {
+    @include section($content-padding: 100px 0, $overflow: visible);
+
+    .top-bar {
+      @include flex();
+
+      button {
+        @include button($width: 150px, $height: 35px, $font-weight: 400, $font-size: 19px, $radius: 5px);
+        padding: 0 20px;
+        font-family: $font-family-bebas;
+      }
+    }
+
+
+  }
+
+ 
+}
+
+
+
+
+
+
+.header {
+  margin-top: 50px;
+  margin-bottom: 20px;
+  @include flex($justify: space-between);
+
+
+  .title {
+    @include text($family: $font-family-bebas,
+      $size: 34px,
+      $color: $color-grayish-blue,
+      $line: 1.1);
+    margin-bottom: -2px;
+  }
+
+  .subtitle {
+    @include text($color: $color-dark-azul, $family: $font-family-bebas, $size: 23px);
+  }
+
+  .icons {
+    @include flex($gap: 15px);
+
+    .heart {
+      cursor: pointer;
+
+      img {
+        width: 25px;
+        height: 25px;
+      }
+
+      img.fade {
+        animation: fadeIn 0.6s ease;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+.apartment {
+  height: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 860px) 1fr;
+  gap: 15px;
+  align-items: start;
+  margin-bottom: 100px;
+  
+  @include responsive(smallerScreen){
+      grid-template-columns: 1fr;
+    }
+
+  .sidebar {
+    position: sticky; // section mixinnél le kellet venni az overflow: hiddent-t, különben nem müködik
+    top: 120px;
+    height: 410px;
+    margin-left: 15px;
+
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+
+    //background-color: $color-christmas-white;
+    border-radius: 5px;
+    padding: 20px 0px;
+    box-sizing: border-box;
+    display: grid;
+
+    padding: 20px;
+    @include text($size: 15px, $uppercase: true);
+
+    @include responsive(smallerScreen){
+      display: none;
+    }
+  }
+}
+
+
+
+
+
+.main {
+  width: 100%;
+  @include flex($direction: column, $gap: 80px);
+
+
+
+  .images {
+    height: 410px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 15px;
+
+    @include responsive(footer){
+         grid-template-columns: 1fr;
+      }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .main-img {
+      grid-row: 1 / 3; // két sort foglal
+    }
+
+    .no-img{
+
+      @include responsive(footer){
+        display: none;
+      }
+    }
+  }
+
+
+
+  .desc {
+    .title {
+      @include text($family: $font-family-bebas,
+        $size: 20px,
+        $color: $color-grayish-blue,
+        $line: 1.1);
+      margin-bottom: 10px;
+    }
+
+    .text {
+      @include text($size: 15px, $line: 23px, $family: Arial);
+      hyphens: auto;
+        word-break: break-word;   
+        overflow-wrap: break-word;   
+      text-justify: inter-word;
+      background-color: $color-christmas-white;
+      border-radius: 5px;
+      border: solid 1px $color-grey-lightest;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+      height: 150px;
+      padding: 20px;
+    }
+  }
+
+
+
+  .tabs {
+    width: 100%;
+
+    .tab-headers {
+      display: flex;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+      //border-bottom: 1px solid #ddd;
+
+      button {
+        background: none;
+        border: none;
+        //border-left: 1px solid black;
+        padding: 0;
+        cursor: pointer;
+        margin-bottom: 15px;
+        border-radius: 5px;
+
+        position: relative;
+        @include text($family: $font-family-bebas,
+          $size: 20px,
+          $color: $color-grayish-blue,
+          $line: 1.1, $align: flex-start);
+      }
+
+      button.active {
+        color: $color-dark-azul;
+      }
+
+      button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        border-radius: 0 0 5px 5px;
+        background: $color-dark-azul;
+      }
+    }
+
+    .tab-content {
+      position: relative;
+      z-index: 10;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      background-color: $color-christmas-white;
+      border-radius: 5px;
+      border: solid 1px $color-grey-lightest;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+
+      //height: 150px;
+      box-sizing: border-box;
+
+      @include responsive(footer){
+         grid-template-columns: 1fr;
+      }
+
+
+      .vmi {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0px;
+
+        span:last-of-type {
+          margin-left: 10px;
+        }
+      }
+
+      span {
+        @include text($size: 12px, $weight: 700, $line: 20px, $uppercase: true, $color: black);
+      }
+
+      .has-value {
+        color: inherit;
+        text-transform: none;
+        color: black;
+      }
+
+      .no-value {
+        color: #999;
+        font-style: italic;
+        text-transform: none;
+        font-weight: 400;
+      }
+    }
+
+
+
+  }
+}
+
+
+
+
+
+
+.phone-container {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  height: 40px;
+  background: #f2f2f2;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 20px auto;
+}
+
+.phone-text {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: black;
+  font-weight: 600;
+}
+
+.slider {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  background: $color-grayish-blue;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  transition: width 0.2s ease;
+  touch-action: none;
+  //user-select: none;
+  cursor: grab;
+}
+
+
+.connect {
+  width: 170px;
+
+  //@include text($color: $color-dark-azul, $size: 15px, $uppercase: true);
+  button {
+    @include button($width: 170px, $height: 40px, $radius: 5px, $font-size: 13px, $background: $color-grayish-blue, $font-weight: 400);
+  }
+
+}

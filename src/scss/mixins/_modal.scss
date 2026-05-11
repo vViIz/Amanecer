@@ -1,0 +1,59 @@
+
+@use "variables" as *;
+@use "layout" as *;
+@use "typography" as *;
+@use "button" as *;
+@use "breakpoints" as *;
+
+
+
+
+@mixin custom-modal($title-content-gap: 20px, $content-gap: 20px, $text-size: 14px){
+    position: relative;
+    height: 100%;
+    padding: 50px;
+    @include flex($direction: column, $justify: center, $gap: $title-content-gap);
+    box-sizing: border-box;
+    
+    @include responsive(mobile){
+        padding: 20px;
+    }
+
+
+    .close-button {
+        @include close-button();
+    }
+
+    
+    .modal-title{
+        @include text($size: 25px, $uppercase: true, $weight:900, $color: $blue);
+    }
+
+
+    .modal-content{
+        @include flex($direction: column, $gap: $content-gap);
+
+        div{
+            @include text($size: $text-size);
+        }
+
+        .modal-subtitle{
+            @include text($size: 15px, $weight: 700);
+            margin-bottom: 3px;
+        }
+
+        .modal-buttons{
+            button{
+                @include button($width:250px, $height: 35px, $radius: 5px);
+                margin-top: 10px;
+            }  
+        }
+    }
+}
+
+
+
+
+
+
+

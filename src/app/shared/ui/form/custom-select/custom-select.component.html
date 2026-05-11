@@ -1,0 +1,21 @@
+<div class="custom-select">
+  <div class="select" (click)="toggleDropdown()">
+    {{ selectedLabel | translate }}
+    <div class="arrow">
+      <img src="/icons/down.png" alt="down-arrow">
+    </div>
+  </div>
+
+  <ul class="dropdown" *ngIf="open" (click)="$event.stopPropagation()">
+    <ng-container *ngFor="let option of options; let i = index">
+      <li 
+        (click)="selectOption(option)" 
+        [class.selected]="option.value === selectedValue"
+        [class.highlight]="highlightIndexes?.includes(i)"
+        >
+        {{ option.label | translate}} 
+        <span *ngIf="option.value === selectedValue" class="checkmark">&#10003;</span>
+      </li>
+    </ng-container>
+  </ul>
+</div>

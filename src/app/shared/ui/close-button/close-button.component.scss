@@ -1,0 +1,36 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+/*
+:host
+A :host magát a komponenst jelenti a DOM-ban.
+Jelen esetben ez a következő: <app-close-button></app-close-button>
+Tehát valójában a :host erre mutat. 
+Így kvázi a külső dobozt tudjuk stílusozni.
+*/
+:host {
+  display: inline-flex; // => Vmi [x] vmi, ha nem lenne úgy viselkeden mint egy div és egy egész sort elfoglalna
+}
+
+.close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: opacity .2s ease;
+
+  img {
+    display: block; 
+    pointer-events: none; 
+  }
+
+  &:hover {
+    opacity: .7;
+  }
+
+}

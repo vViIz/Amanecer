@@ -1,0 +1,64 @@
+<div class="white-container sign-in-container">
+    <div class="white-content">
+
+
+        <div class="header">
+            <div class="back-button">
+                <button (click)="onClose()"><img src="/icons/close.png" alt="Close"></button>
+            </div>
+            <div class="text-wrapper-on-mobile">
+                <div class="title">{{"AUTH.LOGIN_BUTTON" | translate}}</div>
+                <div class="text">
+                    {{"AUTH.LOGIN_WELCOME" | translate}}
+                </div>
+                <div class="text switch-link">{{"AUTH.NO_ACCOUNT_YET" | translate}}<a (click)="notifyParent($event)"> {{"AUTH.REGISTER_HERE" | translate}}</a></div>
+            </div>     
+        </div>
+
+
+        <div class="form-wrapper">
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <div>
+                    <input 
+                        class="custom-input" 
+                        id="emailLogin"
+                        formControlName="emailLogin" 
+                        type="email" 
+                        [placeholder]=" 'EMAIL' | translate"/>
+                    <div class="error-msg" *ngIf="email?.invalid && ( email?.touched || submitted)">
+                        <small *ngIf="email?.errors?.['required']">{{"AUTH.REQUIRED_FIELD" | translate}}</small>
+                        <small *ngIf="email?.errors?.['email']">{{"AUTH.INVALID_EMAIL" | translate}}</small>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="password-field">
+                        <input 
+                            class="custom-input" 
+                            id="passwordLogin" 
+                            formControlName="passwordLogin" 
+                            [type]="showPassword ? 'text' : 'password'" 
+                            [placeholder]=" 'PASSWORD2' | translate"/>
+                        <app-password-toggle 
+                            *ngIf="loginForm.get('passwordLogin')?.value?.length > 0" 
+                            [(isVisible)]="showPassword">
+                        </app-password-toggle>
+                    </div>
+                    <div class="error-msg" *ngIf="password?.invalid && ( password?.touched || submitted)">
+                        <small *ngIf="password?.errors?.['required']">{{"AUTH.REQUIRED_FIELD" | translate}}</small>
+                        <small *ngIf="password?.errors?.['minlength']">{{"AUTH.MIN_LENGTH_8" | translate}}</small>
+                    </div>
+                </div>
+
+                <div class="link"><a (click)="onForgotPassword()" >{{"AUTH.FORGOT_PASSWORD_LINK" | translate}}</a></div>
+                <button class="submit"  type="submit">{{"AUTH.LOGIN_BUTTON" | translate}}</button>
+
+                <div class="error-msg firebase-error" *ngIf="firebaseError">
+                    {{ firebaseError }}
+                </div>
+            </form>
+
+            <!--<app-social-login></app-social-login>-->
+        </div>
+    </div>
+</div>

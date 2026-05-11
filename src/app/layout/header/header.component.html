@@ -1,0 +1,35 @@
+<div class="header">
+    <ng-container *ngTemplateOutlet="headerTitle"></ng-container>
+
+    <div class="menu-desktop">
+        <app-header-menu-desktop [menuItems]="menuItems" [currentLang]="this.currentLang" (logout)="logout()" (switchLanguage)="switchLanguage()"></app-header-menu-desktop>
+    </div>
+    
+    <div class="menu-mobile-icon" (click)="toggleMobileMenu()">
+        <img src="/icons/menu.png" alt="menu">
+    </div>
+
+    <div class="menu-mobile" [class.open]="mobileMenuOpen">
+        <div class="mobile-header">
+             <ng-container *ngTemplateOutlet="headerTitle"></ng-container> 
+        </div>
+
+        <app-header-menu-mobile [menuItems]="menuItems" [currentLang]="this.currentLang" (switchLanguage)="switchLanguage()"></app-header-menu-mobile>
+        
+        <div class="logout-wrapper" >
+            <ng-container  *ngIf="menuItems[2]?.children?.[0] as child">
+                <img src="/icons/exit.png" alt="logout">
+                <a (click)="logout()" class="logout">{{ child.label | translate }}</a>
+            </ng-container >
+        </div>
+    </div>
+    
+    <div class="backdrop" *ngIf="mobileMenuOpen" (click)="toggleMobileMenu()"></div>
+</div>
+
+<ng-template #headerTitle>
+  <a routerLink="/home" class="header-title-wrapper">
+    <div class="title">Amanecer</div>
+    <div class="subtitle">budapest</div>
+  </a>
+</ng-template>

@@ -1,0 +1,46 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+.divider {
+    @include flex($align: center, $justify: center);
+    text-align: center;
+    margin: 24px 0;
+    min-width: 0; 
+    width: 100%;
+
+    &::before,
+    &::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid #ccc;
+    }
+
+    span {
+        @include text($size: 13px, $color:#666);
+        padding: 0 12px;
+    }
+}
+
+
+
+.social{
+    @include flex($direction: rown, $justify:center, $gap: 15px);
+
+    .icon-wrapper {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: white; 
+        transition: transform 0.3s ease;
+        
+        &:hover{
+            scale: 1.05;
+        }
+    }
+
+    img{
+        height: 100%;
+        width: 100%;
+    }
+}

@@ -1,0 +1,106 @@
+@use '../shared.scss' as *;
+@use "mixins" as *;
+@use "variables" as *;
+
+
+
+.custom-select{
+  @include text($size: 13px);
+    
+  @include responsive(listing){
+    width: 100%;
+  }
+     
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select{
+    @include flex($align: center);
+    width: 250px;
+
+    @include responsive(listing){
+      width: 100%;
+    }
+  }
+ 
+  option{
+    @include flex($align: center);
+               
+    background: $input-grey;
+    padding: 5px 15px;      
+  }
+
+  option:disabled{
+    color: grey;
+  }
+
+  option:not(:disabled):hover{
+    background-color: $blue;
+    color: $white;
+  }
+
+  ::picker(select) {
+    border: solid 1px $hover-grey;
+    max-height: 200px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  }
+
+  option::checkmark {
+    display: none;
+  }
+
+  select::picker-icon{
+    display: none;
+  }
+}
+
+
+
+
+
+.street{
+    position: relative;
+    width: 100%;
+}
+
+
+
+.dropdown {
+  position: absolute;
+  top: 100%; 
+  left: 125px;
+  right: 0;
+  border-radius: 5px;
+  box-sizing: border-box;
+  border: solid 1px $hover-grey;
+  max-height: 200px;
+  overflow-y: auto;
+  background: $input-grey;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  z-index: 1000;
+  width: 250px;
+
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+
+  @include responsive(listing){
+    left: 0;
+    width: 100%;
+  }
+}
+
+.dropdown li {
+  padding: 8px 15px;
+  cursor: pointer;
+}
+
+.dropdown li:hover {
+  background: $blue;
+  color: $white;
+}
+

@@ -1,0 +1,58 @@
+@use '../shared.scss' as *;
+@use "mixins" as *;
+@use "variables" as *;
+
+
+
+.field-description{
+    @include flex($direction: column, $align: center, $justify: flex-start, $gap: 2px);
+
+    label{
+        width: 100%;
+        margin: 0;
+
+        @include responsive(listing){
+            min-height: 15px;
+            height: 100%;
+            max-height: auto; 
+        }   
+    }
+
+
+    textarea{
+        display: block;
+        box-sizing: border-box;
+        min-height: 200px;
+        width: 100%;
+        resize: vertical;     
+        outline: none;
+        border: none;;
+        padding: 15px;
+        margin-top: 5px;
+        background-color: $input-grey;
+        @include text($size: 13px); 
+    }
+}
+
+
+
+
+
+.error-and-counter{
+    width: 100%;
+    @include flex($justify: space-between, $gap:5px, $align: center);
+
+    .error{
+        margin: 3px 0 0 0;
+        width: 100%;
+    }
+
+    .char-counter {
+        text-align: right;
+        font-size: 14px;
+        color: #888;
+        min-width: 90px;
+        box-sizing: border-box;
+        margin-top: 3px;   
+    }
+}

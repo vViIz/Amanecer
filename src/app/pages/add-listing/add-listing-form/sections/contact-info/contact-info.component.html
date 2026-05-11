@@ -1,0 +1,110 @@
+<div class="form-section-content">
+    <form [formGroup]="group">
+        <div class="field email">
+            <label>{{ "EMAIL" | translate }}:</label>
+            <div>{{user?.email}}</div>
+        </div>
+        
+        <div class="wrapper">
+            <div>
+                <div class="field">
+                    <label>{{ "LASTNAME" | translate }}:</label>
+                    <input formControlName="lastName" class="input">  
+                </div>
+
+                <!-- 
+                    <div class="error" *ngIf="group.get('lastName')?.touched"> NEM JÓ, mert:
+                    Így kezdetben az error div nincs jelen a DOM-ban, amikor előszőr ír a felhasználó, az input touched lesz, 
+                    és ekkor kerül be előszőr az error div a DOM-ba, még akkor is ha nincs hiba üzenet.
+                    => ez a DOM-ba kerülés eltolja lefelé a többi elemet egy picit ("ugrás")
+                    Ezért kell egy plusz ng-container tag, így az error div állandó lesz.
+                -->
+                <div class="error">
+                    <ng-container *ngIf="group.get('lastName')?.touched">
+                        <ng-container *ngIf="group.get('lastName')?.hasError('required'); else nameError">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                        <ng-template #nameError>
+                            <div *ngIf="group.get('lastName')?.hasError('invalidName')">
+                                {{ "ERROR_INVALID_NAME" | translate }}
+                            </div>
+                        </ng-template>
+                    </ng-container>
+                </div>
+            </div>
+
+            <div class="field-and-error">
+                <div class="field">
+                    <label>{{ "FIRSTNAME" | translate }}:</label>
+                    <input formControlName="firstName" class="input">
+                </div>
+                <div class="error">
+                    <ng-container *ngIf="group.get('firstName')?.touched">
+                        <ng-container *ngIf="group.get('firstName')?.hasError('required'); else nameError">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                        <ng-template #nameError>
+                            <div *ngIf="group.get('firstName')?.hasError('invalidName')">
+                                {{ "ERROR_INVALID_NAME" | translate }}
+                            </div>
+                        </ng-template>
+                    </ng-container>
+                </div>
+            </div>
+            <div class="info-peach">
+                {{ "LISTING_CONTACT_INFO" | translate }}
+            </div>
+        </div>
+
+        <div class="wrapper">
+            <div class="field-and-error">
+                <div class="field">
+                    <label>{{ "MOBILE" | translate }}:</label>
+                    <input formControlName="phone" class="input"> 
+                </div>
+                <div class="error">
+                    <ng-container *ngIf="group.get('phone')?.touched">
+                        <ng-container *ngIf="group.get('phone')?.hasError('required'); else phoneError">
+                            {{ "ERROR_REQUIRED" | translate }}
+                        </ng-container>
+                        <ng-template #phoneError>
+                            <div *ngIf="group.get('phone')?.hasError('invalidPhone')">
+                                {{ "ERROR_INVALID_PHONE" | translate }}
+                            </div>
+                        </ng-template>
+                    </ng-container>
+                </div>
+            </div>
+            <div class="checkbox">
+                <input type="checkbox" formControlName="hidePhone"/>
+                <div class="checkbox-text">
+                    <div class="info-black">{{ "LISTING_CONTACT_CHECKBOX" | translate }} </div>
+                    <a (click)="openInfoModal()" >{{ "LISTING_CONTACT_CHECKBOX_LINK" | translate }}</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="button-wrapper">
+        <button (click)="onNext()">{{ "LISTING_FIELD_BUTTON_NEXT" | translate }}</button>
+    </div>                          
+</div>
+
+
+<app-modal *ngIf="isInfoModalOpen" [maxWidth]="'700px'" [maxHeight]="'300px'" (closed)="isInfoModalOpen = false">
+    <div class="container modal-container">
+        <div class="close-button" (click)="isInfoModalOpen = false">×</div>
+        <div class="modal-title">{{ "MODAL_HIDE_PHONE_TITLE" | translate }}</div>
+        <div class="info-text modal-content">
+            <div>
+              {{ "MODAL_HIDE_PHONE_TEXT_1" | translate }}
+            </div>
+
+            <div>
+               {{ "MODAL_HIDE_PHONE_TEXT_2" | translate }}
+            </div> 
+        </div>
+      
+    </div>      
+    
+</app-modal>

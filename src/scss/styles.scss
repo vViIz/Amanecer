@@ -1,0 +1,75 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+@use './loader' as *;
+@use '@angular/cdk/overlay-prebuilt.css';
+@use "swiper/css";
+
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+
+
+.error-msg{
+    @include text($color: red, $align: left, $size: 13px, $weight:700);
+    padding-top: 3px ;
+}
+
+.error-msg::before {
+    content: '* ';
+    color: red; 
+}
+
+.firebase-error{
+    padding-top: 10px;
+}
+
+.reveal-init {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+/* Chrome, Safari, Edge, Opera */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+
+
+
+.text-strip{
+  @include text-strip(); 
+}
+  
+.pur{
+  height: 100px;
+  
+}
+
+
+
+
+/*
+Advanced search panel ne legyen a header felett
+Cdk overlay külön szoba a body-n belül. Globális scss kell. 
+RJ: obs.
+*/
+.cdk-overlay-container {
+  z-index: 800 !important; //kisebb, mint a header z-index
+}
+
+

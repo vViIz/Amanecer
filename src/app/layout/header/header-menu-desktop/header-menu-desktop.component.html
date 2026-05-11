@@ -1,0 +1,35 @@
+<!--
+Angular minden menuItem-hez külön rendereli a belső HTML-részeket, 
+és csak azok az elemek kerülnek bele a DOM-ba, ahol az adott *ngIf igaz.
+Fontos, hogy kizáróak legyenek a feltételek, mert különben 2x jelnik meg az item!!!
+-->
+
+<ul class="menu-items">
+    <li *ngFor="let item of menuItems">
+        <!-- HOME, RENTAL APARTMENT, POST LISTING -->
+        <a *ngIf="item.path" [routerLink]="item.path" routerLinkActive="active">
+            {{ item.label | translate }}
+        </a>
+
+        <!-- LOGIN -->
+        <a *ngIf="item.outlet" [routerLink]="[item.outlet]">
+            {{ item.label | translate }}
+        </a>
+
+        <!-- HU -->
+        <a *ngIf="item.action" (click)="onAction(item.action)">
+            {{currentLang}}
+        </a>
+
+        <!-- PROFILE -->
+        <div *ngIf="item.children" class="profile-menu-item" (click)="toggleDropdown()" #profileMenu>
+            <a>{{ item.label | translate }} ▾</a>
+            <ul class="dropdown" [class.open]="dropdownOpen" #dropdown>
+                <li *ngFor="let child of item.children">
+                    <a *ngIf="child.path" [routerLink]="child.path" routerLinkActive="active">{{ child.label | translate }}</a>
+                    <a *ngIf="child.action" (click)="onAction(child.action)" class="logout">{{ child.label | translate }}</a>
+                </li>
+            </ul>
+        </div>
+    </li>
+</ul>

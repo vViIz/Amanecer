@@ -1,0 +1,76 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+.menu-items{
+    @include flex( $gap: 25px, $align: center);
+    @include list();
+   
+    a{
+        @include a($hover-color: $color-dark-azul); 
+        @include text($size: 15px, $uppercase: true);
+            
+        &.active{
+            color: $color-dark-azul;
+        }
+    } 
+}
+
+
+ 
+
+
+.profile-menu-item {
+    position: relative;
+
+    .dropdown {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        margin-top: 40px;
+        width: 220px;
+
+        background-color: white;
+        border: 2px solid rgba(0,0,0,0.08);
+        //box-shadow: 0 0px 12px rgba(0,0,0,0.08);
+        border-top: none;
+        border-radius: 0 0 5px 5px;
+        
+        box-sizing: border-box;
+        @include flex($direction:column);
+        
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+   
+        a{
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.8rem 1rem;
+        
+            &:hover {
+                background-color: $input-grey;
+                color: $grayish-blue;
+            }
+
+            &.active{
+                color: $color-dark-azul;
+            }
+        }
+      
+        .logout {
+            color: $red; 
+        
+            &:hover{
+                color: $red; 
+            }
+        }
+    }  
+
+    .dropdown.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}

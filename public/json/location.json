@@ -1,0 +1,27 @@
+{
+  
+    "I": ["Várnegyed", "Víziváros", "Tabán", "Krisztinaváros", "Vérmező", "Városmajor", "Gellért‑hegy"],
+    "II": ["Adyliget", "Budakeszierdő", "Budaliget", "Csatárka", "Erzsébetliget", "Erzsébettelek", "Felhévíz", "Gercse", "Hársakalja", "Hárshegy", "Hűvösvölgy", "Kővár", "Kurucles", "Lipótmező", "Máriaremete", "Nyék", "Országút", "Pálvölgy", "Pasarét", "Pesthidegkút‑Ófalu", "Petneházyrét", "Remetekertváros", "Rézmál", "Rózsadomb", "Szemlőhegy", "Széphalom", "Szépilona", "Szépvölgy", "Törökvész", "Vérhalom", "Zöldmál"],
+    "III": ["Aquincum", "Aranyhegy", "Békásmegyer", "Csillaghegy", "Csúcshegy", "Filatorigát", "Hármashatárhegy", "Kaszásdűlő", "Mátyáshegy", "Mocsárosdűlő", "Óbuda", "Óbudai-sziget", "Remetehegy", "Rómaifürdő", "Solymárvölgy", "Táborhegy", "Testvérhegy", "Törökkő", "Ürömhegy", "Újlak (egy része)"],
+    "IV": ["Újpest", "Megyer", "Káposztásmegyer", "Istvántelek", "Székesdűlő", "Népsziget (egy része)"],
+    "V": ["Belváros", "Lipótváros"],
+    "VI": ["Terézváros"],
+    "VII": ["Erzsébetváros", "Istvánmező (egy része)"],
+    "VIII": ["Józsefváros", "Kerepesdűlő", "Tisztviselőtelep", "Istvánmező (egy része)"],
+    "IX": ["Ferencváros", "Gubacsidűlő", "József Attila lakótelep"],
+    "X": ["Felsőrákos", "Gyárdűlő", "Keresztúridűlő", "Kőbánya‑Kertváros", "Kúttó", "Laposdűlő", "Ligettelek", "Népliget", "Óhegy", "Téglagyárdűlő", "Újhegy"],
+    "XI": ["Albertfalva", "Dobogó", "Gazdagrét", "Gellérthegy (egy része)", "Hosszúrét", "Kamaraerdő", "Kelenföld", "Kelenvölgy", "Kőérberek", "Lágymányos", "Madárhegy", "Őrmező", "Örsöd", "Péterhegy", "Pösingermajor", "Sasad", "Sashegy (egy része)", "Spanyolrét", "Szentimreváros", "Tabán (egy része)"],
+    "XII": ["Budakeszierdő (egy része)", "Csillebérc", "Farkasrét", "Farkasvölgy", "Istenhegy", "Jánoshegy", "Kissvábhegy", "Krisztinaváros (egy része)", "Kútvölgy", "Magasút", "Mártonhegy", "Németvölgy", "Orbánhegy", "Sashegy (egy része)", "Svábhegy", "Széchenyihegy", "Virányos", "Zugliget"],
+    "XIII": ["Angyalföld", "Újlipótváros", "Margitsziget", "Vizafogó", "Népsziget (egy része)"],
+    "XIV": ["Alsórákos", "Herminamező", "Istvánmező", "Kiszugló", "Nagyzugló", "Rákosfalva", "Törökőr", "Városliget"],
+    "XV": ["Pestújhely", "Rákospalota", "Újpalota"],
+    "XVI": ["Árpádföld", "Cinkota", "Mátyásföld", "Rákosszentmihály", "Sashalom"],
+    "XVII": ["Rákoscsaba", "Rákoscsaba‑Újtelep", "Rákoshegy", "Rákoskeresztúr", "Rákoskert", "Rákosliget", "Régiakadémiatelep", "Akadémiaújtelep", "Madárdomb"],
+    "XVIII": ["Alacskai úti lakótelep", "Almáskert", "Bélatelep", "Belsőmajor", "Bókaytelep", "Ganzkertváros", "Ganztelep", "Erdőskert", "Ferihegy", "Gloriett‑telep", "Halmierdő", "Havanna‑telep", "Kossuth Ferenc‑telep", "Lakatostelep", "Liptáktelep", "Lónyaytelep", "Miklóstelep", "Rendessytelep", "Szent Imre‑kertváros", "Szent Lőrinc‑telep", "Újpéteritelep"],
+    "XIX": ["Kispest", "Wekerletelep"],
+    "XX": ["Pesterzsébet", "Pacsirtatelep", "Kossuthfalva", "Pesterzsébet‑Szabótelep"],
+    "XXI": ["Csepel‑Belváros", "Csepel‑Kertváros", "Csepel‑Ófalu", "Csepel‑Rózsadomb", "Csepel‑Szabótelep", "Csillagtelep", "Erdőalja", "Erdősor", "Gyártelep", "Háros", "Királyerdő", "Királymajor", "Szigetcsúcs"],
+    "XXII": ["Budafok", "Budatétény", "Nagytétény", "Baross Gábor‑telep"],
+    "XXIII": ["Soroksár", "Millenniumtelep", "Soroksár‑Újtelep"]
+  
+}

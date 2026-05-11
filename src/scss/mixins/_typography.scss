@@ -1,0 +1,207 @@
+@use "variables" as *;
+@use "layout" as *;
+
+
+
+// AMANECER BUDAPEST
+@mixin website-title(
+    $title-color: white, 
+    $subtitle-color: $color-azul
+    ){
+
+    @include flex(
+        $direction: column, 
+        $align: center
+        );
+
+    user-select: none;
+    margin-top: 8px;
+    @include a();
+
+    .title{
+        @include text(
+            $size: 40px, 
+            $family: $font-family-bebas, 
+            $line: 25px, $color: 
+            $title-color
+        );  
+    }
+
+    .subtitle{
+        @include text(
+            $size: 20px, 
+            $uppercase: true, 
+            $color: $subtitle-color
+        );
+    }
+}
+
+
+
+
+
+// LINKEK
+@mixin a(
+    $underline: false, 
+    $hover-color: $grayish-blue, 
+    $visited: inherit
+    ){
+
+    text-decoration: none;
+    user-select: none;
+
+    // szükséges az ::after pseudo-elementhez
+    position: relative; 
+    
+    
+    //Fontos, hogy előbb legyen a visited és aztán a hover, különben nem müködik a hover szín.
+    &:visited {
+        //inherit - nincs lila szín látogatás után
+        color: $visited; 
+    }
+
+    @if ($underline) {
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 1px;
+            background: currentColor;
+
+            transform: scaleX(0) translateZ(0);
+            opacity: 0;
+            transform-origin: left;
+
+            transition:
+                transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.2s ease;
+        }
+    }
+
+    //Csak olyan eszközökön, ahol van hover képesség
+    @media (hover: hover) and (pointer: fine) {
+
+        &:hover{
+            cursor: pointer;
+            color: $hover-color;
+            transition: color 0.5s ease;
+
+            @if($underline){
+                &::after {
+                    transform: scaleX(1);
+                    opacity: 1;
+                }    
+            }
+        }
+    }
+}
+
+
+
+
+
+@mixin text(
+    $size: 18px, 
+    $weight: 400, 
+    $uppercase: false, 
+    $line: normal, 
+    $color: $grayish-blue, 
+    $align: left, 
+    $family: $font-family
+    ){
+
+    font-size: $size;
+    font-weight: $weight;
+    font-family: $family;
+    text-decoration: none;
+    line-height: $line;
+    color: $color;
+    text-align: $align;
+    
+    @if $uppercase {
+        text-transform: uppercase;
+    }
+}
+
+
+
+
+
+// LISTA ELEMEK
+@mixin list(){
+    li{
+        list-style: none; 
+        padding: 0;
+        margin: 0;
+    }
+}
+
+
+
+
+
+// SZÖVEG DEKOR CSÍK
+@mixin text-strip($word-padding: 0 2rem){
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 3px 0;
+    @include flex(
+        $justify: center, 
+        $align: center 
+        );
+
+    span{
+        letter-spacing: 0.1em;
+        padding: $word-padding;
+        user-select: none;
+       
+    }
+
+    &.dark{
+        background-color: $grayish-blue;
+        @include text(
+            $family: $font-family-bebas, 
+            $color: white, 
+            $size: 19px
+            );
+    }
+
+    &.light{
+        background: $color-christmas-white;
+        box-shadow: inset 0 0 5px rgb(0, 0, 0, 0.3);
+        
+        @include text(
+            $family: $font-family-bebas, 
+            $color: $color-grayish-blue, 
+            $size: 19px
+            );
+       
+    }
+}
+
+
+
+
+
+
+// EZ NEM FOG KELLENI
+@mixin link($color: $grayish-blue, $hover-color: $grayish-blue, $underline: false, $size: 14px){
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    @include text($color: $color, $size: $size);
+    
+    &:hover{
+        cursor: pointer;
+        color: $hover-color;
+        @if($underline){
+            text-decoration: underline;
+        }
+    }
+
+    &:visited {
+        color: inherit; //nincs lila szín látogatás után
+    }
+}

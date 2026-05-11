@@ -1,0 +1,151 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+.header{
+  position: fixed;
+  width: 100%;
+  height: 100px;
+  padding: 0px 30px;
+  background-color: white;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);  
+  
+  z-index: 1000;
+  box-sizing: border-box;
+  @include flex($justify: space-between, $align: center);
+    
+  @include responsive(listing){
+    padding: 0px 20px;
+  }  
+}
+
+ 
+
+
+
+.header-title-wrapper{
+  @include website-title($title-color: $color-grayish-blue, $subtitle-color: $color-dark-azul);
+}
+
+
+
+
+
+.menu-mobile-icon{
+  display: none;
+  cursor: pointer;
+
+  img{
+    height: 30px;
+    width: 35px;
+  }
+}
+
+
+
+
+
+.menu-mobile {
+  position: fixed;
+  height: 100dvh;
+  min-height:  100%;
+  width: 320px;
+  
+  overflow-y: auto;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: $color-grayish-blue; 
+  z-index: 2000;
+  @include flex($direction: column, $justify: space-between, $align: center, $gap: 50px);
+  padding: 0 20px 20px 20px;
+  box-sizing: border-box;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.20);
+  border-right: 1px solid rgba(0,0,0,0.1);
+  border-radius: 0 5px 5px 0;
+  
+  
+  transform: translateX(-100%);  
+  /* 
+  trasnform tulajdonságot animáljuk 350ms alatt, 
+  cubic-bezier pedig a sebesség görbe, ami meghatározza az animáció gyorsulását és lassulását
+  */
+  transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* 
+  Jelzi a böngészőnek, hogy optimalizálja a renderelést, mert a transform változni fog. 
+  Segít elkerülni a laggoló vagy akadozó animációkat. 
+  Fontos, hogy mértékkel használjuk, mert túl sok előrejelzés memóriát emészthet fel.
+  */
+  will-change: transform;         
+
+  @include responsive(mobile){
+    width: calc(100% - 75px); //pont az a sáv, hogy látszik a menü icon
+  }
+
+
+
+  .mobile-header{
+    height: 100px;
+    min-height: 100px;
+    width: 100%;
+    @include flex( $justify: center,$align: center);
+    
+    .header-title-wrapper{
+      @include website-title();
+    }
+  }
+
+
+
+  .logout-wrapper {
+    @include flex($align: center, $justify: center, $gap: 10px);
+    padding: 12px 0;
+
+    img{
+      width: 18px;
+      height: 18px;
+    }
+
+    a{
+      @include a($hover-color: $red, $visited: $red); 
+      @include text($size: 16px, $color: $red, $uppercase: true); 
+    }
+  }
+}
+
+
+
+
+
+/*
+. szelektor
+Az elemnek mindkét osztálya kell, hogy legyen, különben a szabály nem érvényesül.
+.menu-mobile kiválasztja az összes elemet, aminek van menu-mobile osztálya.
+.open csak azokat, amelyek egyben rendelkeznek open osztállyal is.
+*/
+.menu-mobile.open {
+  transform: translateX(0);
+}
+
+
+
+
+
+.backdrop {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 100px);
+  background: rgba(0,0,0,0.6);
+  z-index: 1500;
+}
+
+
+
+
+
+@include responsive(thousandPx){
+  .menu-desktop { display: none; }
+  .menu-mobile-icon { display: block; }
+}  

@@ -1,0 +1,658 @@
+@use '../../../../../scss/mixins' as *;
+@use '../../../../../scss/variables' as *;
+
+
+.search-bar {
+  position: relative;
+  width: 100%;
+  height: 70px;
+  border-radius: 5px;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+  @include flex(
+    $direction: row, 
+    $justify: space-between, 
+    $align: center
+    );
+  --dropdown-offset: 10px;
+  
+
+  @include responsive(thousandPx){
+    @include flex($direction: column, $justify: space-between);
+    height: 264px;
+    --dropdown-offset: 0px;
+  }
+
+
+  // ha bármelyik field active akkor a többinek a színe szürke lesz
+  &.active {
+    background-color: $color-grey-lightest;
+  }
+
+
+  .active-highlight {
+    position: absolute; // a sáv pontosan a search-baron belül mozoghat
+    top: 0; // a search bar tetejéről indul
+    bottom: 0; // kitölti az egész search bar magasságát
+    border-radius: 5px;
+    background: white;
+    z-index: 1;
+    height: 70px;
+    pointer-events: none; // ne blokkolja a kattintást
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+
+    @include responsive(thousandPx) {
+      display: none;
+    }
+  }
+}
+
+
+
+
+
+
+
+
+.dropdown-panel {
+  position: absolute;
+  height: auto;
+  border-radius: 5px;
+  box-sizing: border-box;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  overflow-y: auto;
+
+  //enélkül telefonon nem görgethető az oldal, csak ha billenttyűzet meg van nyitva
+  -webkit-overflow-scrolling: touch; 
+
+  opacity: 0;
+  transform: translateY(-10px); //animálás
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+
+  &.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
+    z-index: 50;
+  }
+
+  .dropdown-content{
+    padding: 30px 30px 45px 30px;
+
+    @include responsive(thousandPx){
+      padding: 30px 20px 45px 20px;
+    }
+  }
+}
+
+
+
+
+
+
+
+
+.location-tags{
+  @include flex($wrap: wrap, $gap: 8px 10px);
+  max-height: 80px;
+  overflow-y: auto;   
+  overflow-x: hidden; 
+
+
+  .tag{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 100%;
+    background-color: $color-dark-azul;
+    padding: 10px;
+    border-radius: 5px;
+    overflow: hidden; 
+
+
+    .tag-text {
+      flex: 1;               
+      min-width: 0;            
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+      word-break: break-word;
+      @include text($color: white, $size: 13px, $uppercase: true);
+    }
+
+
+    button{
+      flex-shrink: 0; 
+      @include close();
+    }
+  }
+}
+
+
+
+
+
+
+
+
+.clear-tags{
+  padding-top: 15px ;
+  display: flex;
+  justify-content: flex-end;;
+
+
+  img{
+    width: 15px;
+    height: auto;    
+  }
+
+
+  a{
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center; 
+    gap: 3px;
+
+    @include a($hover-color: black, $visited: $color-dark-azul);
+    @include text(
+      $color: $color-dark-azul, 
+      $size: 12px,
+      $uppercase: true,
+      $weight: 400,
+    );
+  }
+
+
+  .location-limit{
+    text-align: end;
+
+    @include text(
+      $color: $color-red, 
+      $size: 12px,
+      $weight: 400,
+      $uppercase: true
+    );
+  }
+}
+
+
+
+
+
+
+
+
+.dropdown-content:has(.location-tags),
+.dropdown-content:has(.clear-tags) {
+  .district-text {
+    margin-top: 30px;
+  }
+}
+
+
+.district-text{
+  background-color: $color-grayish-blue;
+  padding: 18px 20px;
+  border-radius: 5px;
+  @include text($color: white, $size: 13px, $weight: 700, $uppercase: true);
+
+
+  @include responsive(thousandPx) {
+    padding: 18px 10px;
+  }
+}
+
+
+
+
+
+
+
+
+.district-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 16px;
+  padding: 0 20px ;
+  margin-top: 20px;
+
+
+  @include responsive(thousandPx) {
+    padding: 0 10px;
+  }
+
+
+  @include responsive(tablet){
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+
+  .district {
+    white-space: nowrap;
+    @include flex($gap: 10px, $align: center);
+    
+
+    label{
+      @include text($size: 14px, $line: 18px);
+    }
+
+
+    .short{
+      display: none;
+    }
+
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: $color-dark-azul; // pl. indigo
+      border: none;
+      background-color: $color-grey-lightest;
+    }
+
+
+    @media (max-width: 520px){
+      .full {
+        display: none;
+      }
+
+
+      .short {
+        display: inline;
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+.location-suggestions{
+  height: 250px;
+
+  .suggestion {
+    padding: 15px 30px;
+    cursor: pointer;
+    @include text($size: 14px);
+
+    
+    &.active {
+      border-radius: 5;
+      background-color: #dddddd;
+    }
+
+
+    .type {
+      font-size: 11px;
+      opacity: 0.6;
+      margin-left: 6px;
+    }
+  }
+}
+
+
+
+
+
+
+
+
+.searching {
+  opacity: 0.7;
+  font-style: italic;
+  @include text($size: 14px);
+  padding: 30px 30px;
+    height: 250px;
+
+  @include responsive(thousandPx){
+    padding: 30px 20px;
+  }
+}
+
+
+
+
+
+
+
+
+.no-result{
+  @include text($size: 14px);
+  padding: 30px 30px;
+  height: 250px;
+
+  @include responsive(thousandPx){
+    padding: 30px 20px;
+  }
+}
+
+
+
+
+
+
+
+
+.search-field {
+  flex: 4; 
+  min-width: 0; 
+  position: relative;
+  height: 100%;
+  border-radius: 5px;
+  box-sizing: border-box;
+  padding: 13px 24px 13px 30px;
+  vertical-align: center;
+  z-index: 2;
+  transition: background-color 0.3s ease;
+
+
+  @include responsive(thousandPx){
+    width: 100%;
+    height: 66px;
+    padding: 12px 20px;
+  }
+
+
+  &:hover {
+    background-color: #dddddd; // szürke hover háttér
+  }
+
+
+  &.active {
+    background-color: transparent; // Ezt a hatást a highlight adja már
+    box-shadow: none;
+  }
+
+
+  &:hover:not(.active) {
+    background-color: #e0e0e0; // hover szín, ha nem aktív
+  }
+}
+
+
+
+
+
+
+
+
+@include responsive(thousandPx) {
+  .search-field {
+    background-color: white;
+
+    &:hover,
+    &:hover:not(.active) {
+      background-color: white;
+    }
+
+    
+    &.active{
+      background-color: white;
+    }
+  }
+
+  .search-field.alt {
+    background-color: #f5f5f5;
+
+    &:hover,
+    &:hover:not(.active) {
+      background-color: #f5f5f5;
+    }
+
+    &.active{
+      background-color: #f5f5f5;
+    }
+
+    input{
+      background-color: white;
+    }
+  }
+}
+
+
+
+
+
+
+
+
+.flex-4 {
+  flex: 4;
+  
+  &.last {
+    @include flex($align: center, $justify: space-between);
+    padding-right: 10px;
+  }
+}
+
+
+.flex-2 {
+  flex: 2;
+}
+
+
+@include responsive(thousandPx) {
+  .flex-2,
+  .flex-4 {
+    flex: unset;
+  }
+}
+
+
+
+
+
+
+
+
+.wrapper {
+  height: 44px;
+  max-width: 100%;
+  @include flex($direction: column, $justify: space-between, $gap: 2px);
+
+  label {
+    @include text(
+      $size: 13px, 
+      $weight: 700, 
+      $uppercase: true, 
+      $color: $color-grayish-blue
+    );
+  }
+
+
+  input {
+    border: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-radius: 5px;
+    width: 100%;
+    background-color: $color-grey-lightest;
+    outline: none;
+    box-sizing: border-box;
+    height: 26px;
+    flex: 1;
+    padding: 0 5px;
+  }
+
+
+  input::placeholder {
+    color: grey;
+    font-style: italic;
+    opacity: 0.7;
+  }
+
+
+  .min-max {
+    @include flex($direction: row, $gap: 5px, $align: flex-end);
+
+    input {
+      height: 26px;
+      max-width: 45px;
+      @include text($size: 13px, $weight: 400, );
+    }
+
+
+    span {
+      padding: 0 5px 0 5px;
+    }
+  }
+
+
+  
+  .display-wrapper {
+    width: 100%;
+    overflow: hidden;    
+
+    .display-text {
+      @include text($size: 13px, $weight: 400, $color: $color-dark-azul, $line: 26px);
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis; 
+      white-space: nowrap;    
+    }
+  } 
+}
+
+
+
+
+
+
+
+
+
+.search-btn {
+  flex: 2;
+  @include flex($justify: flex-end);
+
+  button {
+    @include flex($align: center, $justify: center, $gap: 5px);
+    @include button(
+      $width: auto, 
+      $height: 45px, 
+      $radius: 5px, 
+      $background: $color-grayish-blue, 
+      $color: $white
+      );
+
+    overflow: hidden;
+    position: relative;
+    transition: width 0.3s ease, padding 0.3s ease;
+    transform-origin: right center;
+
+
+    img {
+      width: 15px;
+      height: 15px;
+      transition: opacity 0.2s ease;
+    }
+
+
+    .icon-absolute {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 1;
+    }
+
+
+    .icon-static {
+      opacity: 0;
+    }
+
+
+    span {
+      white-space: nowrap;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      @include text(
+        $uppercase: true, 
+        $color: $white, 
+        $size: 14px, 
+        $weight: 400, 
+        $align: center
+        );
+    }
+
+
+    &.collapsed {
+      width: 45px;
+      padding: 0;
+
+      .icon-absolute {
+        opacity: 1;
+      }
+
+      .icon-static {
+        opacity: 0;
+      }
+
+      span {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+    }
+
+
+    &.expanded {
+      width: 120px;
+      padding: 0 16px;
+
+      .icon-absolute {
+        opacity: 0;
+      }
+
+      .icon-static {
+        opacity: 1;
+      }
+
+      span {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+.separator {
+  width: 1px;
+  background-color: #ccc;
+  height: 50%;
+  align-self: center;
+  transition: opacity 0.2s ease;
+
+
+  &.hidden {
+    opacity: 0;
+  }
+}
+
+
+@include responsive(thousandPx) {
+  .separator {
+    display: none;
+  }
+}

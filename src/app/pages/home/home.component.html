@@ -1,0 +1,133 @@
+<div class="hero">
+  <img src='/img/hero.jpg' alt="blue construction"/>
+</div>
+
+
+
+<div class="text-strip dark">
+  <span *ngFor="let i of [].constructor(18)">
+    Amanecer 
+  </span>
+</div>
+
+  
+
+<div class="first-section">
+  <div class="content" appScrollReveal>
+    
+    <div class="text-section">
+      <div class="title-wrapper">
+        <div class="title">{{"HOME_PAGE.FIRST_SECTION.TITLE" | translate}}</div>
+        <a routerLink="/apartments">{{"HOME_PAGE.FIRST_SECTION.LINK" | translate}}</a>
+      </div>
+      <div class="text">{{"HOME_PAGE.FIRST_SECTION.TEXT1" | translate}}</div>
+    </div>
+
+    <div class="img-wrapper">
+      <img  src="/img/home1.jpg" alt="home">
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="second-section" >
+  <div class="content">
+    <div class="title-wrapper" appScrollReveal>
+      <div class="title">{{ "HOME_PAGE.SECOND_SECTION.TITLE" | translate}}</div>
+    </div>
+
+    <div class="stats" appScrollReveal>
+      <div class="stat" *ngFor="let stat of stats">
+        <img [src]="stat.img">
+
+        <div class="title-row">
+          <div class="title"> {{stat.label | translate}}</div>
+          <div class="number">
+            <div appCountUp [endValue]="stat.value">0</div>
+            <div>  {{stat.unit | translate}}</div>
+          </div>
+        </div>
+    
+        <div class="description">{{stat.desc| translate}}</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="third-section" >
+  <div class="content">
+    <div class="wrapper">
+
+      <div class="title-wrapper" appScrollReveal>
+        <div class="title">{{ "HOME_PAGE.THIRD_SECTION.TITLE" | translate}}</div>
+        <a routerLink="/add-listing-new">{{ "HOME_PAGE.THIRD_SECTION.LINK" | translate}}</a>
+      </div>
+
+      <div class="steps" appScrollReveal>
+        <div class="step" *ngFor="let step of steps">
+          <div class="step-number">{{ step.numberKey | translate }}</div>
+          <div>
+            <div class="step-title">{{ step.titleKey | translate }}</div>
+            <div class="step-description">{{ step.descKey | translate }}</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="text-strip light">
+  <span *ngFor="let i of [].constructor(18)">
+    Amanecer
+  </span>
+</div>
+
+
+
+
+
+<div class="fourth-section">
+  <div class="content">
+    <div class="header" appScrollReveal>
+
+      <div class="title-wrapper">
+        <div class="title">{{ "HOME_PAGE.FOURTH_SECTION.TITLE" | translate}}</div>
+        <a routerLink="/apartments">{{ "HOME_PAGE.FOURTH_SECTION.LINK" | translate}}</a>
+      </div>
+
+      <div class="arrows" appScrollReveal>
+        <button class="arrow left" (click)="prevSlide()" [disabled]="leftDisabled">
+          <img src="/icons/left-white.png">
+        </button>
+        <button class="arrow right" (click)="nextSlide()" [disabled]="rightDisabled">
+          <img src="/icons/right-white.png" >
+        </button>
+      </div>
+    </div>
+
+
+    <div #swiperContainer class="swiper" appScrollReveal>
+      <div class="swiper-wrapper">
+        <div class="swiper-slide" *ngFor="let apartment of latestApartments">
+          <div class="card">
+            <app-apartment-card [apartment]="apartment"></app-apartment-card>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

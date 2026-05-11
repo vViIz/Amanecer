@@ -1,0 +1,169 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+.form-section-content{ 
+    @include flex($direction: column, $justify: space-between, $gap: 60px);
+
+    form{
+        @include flex($direction: column, $gap: 60px);
+
+        .wrapper{
+            @include flex($direction: column, $gap: 10px);
+        }
+    }
+
+    .button-wrapper{
+        @include flex($justify:flex-end);
+
+        button{
+            @include button($width:150px, $height: 35px, $radius: 5px);
+        }     
+    }
+}
+
+
+
+   
+
+.field{
+    height: 35px;
+    @include flex($align: center);
+    box-sizing: border-box;
+
+
+    @include responsive(listing){
+        height: 55px;
+        @include flex($direction: column, $align: flex-start, $justify: space-between, $gap: 5px); 
+    }
+}
+
+
+
+
+
+label{
+    @include text($size:13px, $weight:700, $uppercase:true);
+    margin-right: 10px;
+    width: 115px;    
+
+    @include responsive(listing){
+        width: 100%;
+    }
+}
+
+
+
+
+
+.info-peach{
+    @include text($color: $color-dark-azul, $size: 14px, $line: 20px);               
+}
+
+.info-black{
+    @include text($color: $black, $size: 14px, $line: 20px);
+    margin-right: 10px;
+}
+
+
+
+
+
+.checkbox{
+    min-height: 45px;
+    @include flex($align: flex-start);
+    margin-top: 5px;
+
+    .checkbox-text{
+        @include flex($direction: column);
+
+        a{
+            @include link();
+            line-height: 25px;
+        }
+    }
+}
+
+input[type="checkbox"]:checked {
+    accent-color: $blue;
+}
+
+input[type="checkbox"]{
+    height: 20px;
+    width: 20px;
+    border: none;
+    margin-right: 10px;
+}
+
+
+
+
+     
+.input{
+    @include input($height: 35px, $width: 250px, $padding: 5px 15px, $radius: 5px);
+    flex: 1;     
+                
+    @include responsive(listing){
+        @include input($height: 35px, $width: 100%, $padding: 5px 15px, $radius: 5px);
+    }
+}
+         
+input.ng-invalid.ng-touched, .error-highlight  {
+    border: 1px solid rgba(255, 0, 0, 0.2); 
+    box-shadow: 0 0 5px 2px rgba(255, 0, 0, 0.1);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+
+
+         
+
+.warning{
+    @include flex($align:center);
+
+    img{
+        width: 20px;
+        height: 20px;
+    }
+
+    div{
+        @include text($size: 14px, $color: $red, $weight: 700);
+        padding-left: 10px;
+        width: 100%;
+    }
+}
+        
+
+
+  
+
+.error{
+    @include text($color: $red, $size: 13px);
+    margin: 3px 0 0px 125px;
+
+    @include responsive(listing){
+        margin: 3px 0 0 0;
+    }
+}
+
+
+
+
+
+.suffix-wrapper {
+    position: relative;
+    width: 375px;
+
+    @include responsive(listing){
+        width: 100%;
+    }
+
+    .suffix {
+        position: absolute; 
+        right: 10px; 
+        pointer-events: none; 
+        bottom: 9px;
+
+        @include text($color: #555, $size: 13px);
+    }
+}

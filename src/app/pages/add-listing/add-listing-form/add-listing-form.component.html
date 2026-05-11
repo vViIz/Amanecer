@@ -1,0 +1,104 @@
+<div class="pur"></div>
+
+<div class="section">
+    <div class="content">
+        <div>
+            <div class="title">{{ "ADD_LISTING_FORM_TITLE" | translate }}</div>
+            <div class="subtitle">
+                {{ "ADD_LISTING_FORM_SUBTITLE" | translate }}
+                <a (click)="openInfoModal()">
+                    {{ "ADD_LISTING_FORM_SUBTITLE_LINK" | translate }}
+                </a>
+            </div>
+        </div>
+
+        <div>
+            <div class="section-buttons">
+                <div 
+                    *ngFor="let section of sections; let i = index"
+                    (click)="setActive(i)"
+                    [class.active]="!allSectionsClosed && activeIndex === i"
+                    [class.disabled]="!visitedSections.has(i)"
+                    class="section-button">
+                    <div class="header">
+                        <div class="header-title-wrapper" [class.active]="activeIndex === i">
+                            <img [src]="getSectionIcon(i)" alt="section icon">
+                            {{ section.title | translate }}
+                        </div>
+                        <div class="down-arrow" *ngIf="activeIndex !== i">
+                            <img src="/icons/down.png" alt="down-arrow">
+                        </div>
+                    </div>
+                
+                    <div class="form-section"  *ngIf="!allSectionsClosed && activeIndex === i">
+                        <div *ngIf="activeIndex === 0">
+                            <app-contact-info  [user]="userData" [group]="contactGroup" (next)="goToNextSection(contactGroup)"></app-contact-info>
+                        </div>
+
+                        <div *ngIf="activeIndex === 1">
+                             <app-address  [group]="addressGroup" (next)="goToNextSection(addressGroup)"></app-address>
+                        </div>
+
+                        <div *ngIf="activeIndex === 2">
+                             <app-area  [group]="areaGroup" (next)="goToNextSection(areaGroup)"></app-area>
+                        </div>
+
+                        <div *ngIf="activeIndex === 3">
+                                <app-description  [group]="descriptionGroup" [maxLength]="desccriptionMaxLength" (next)="goToNextSection(descriptionGroup)"></app-description>
+                        </div>
+
+                        <div *ngIf="activeIndex === 4">
+                            <app-price [group]="priceGroup" (next)="goToNextSection(priceGroup)"></app-price>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>  
+
+        <div *ngIf="isAllSectionsVisitedAndValid()" class="success-message">
+            <div>
+                <div class="subtitle ">
+                    {{ "ADD_LISTING_FORM_BOTTOM_TITLE" | translate }}
+                </div>
+                <div class="subtitle">
+                    {{"ADD_LISTING_FORM_BOTTOM_SUBTITLE" | translate }}
+                </div>
+            </div>
+              
+            <button (click)="submitListing()" type="button" [disabled]="isSubmitting || addListingForm.invalid">{{ "ADD_LISTING_FORM_BUTTON" | translate }}</button>
+        </div>
+    </div>
+</div>
+
+
+
+<app-modal *ngIf="isInfoModalOpen" [maxWidth]="'700px'" [maxHeight]="'400px'" (closed)="isInfoModalOpen = false">
+    <div class="modal-container">
+        <div class="close-button" (click)="isInfoModalOpen = false">×</div>
+        <div class="modal-title">
+            {{ 'MODAL_INFO_TITLE' | translate }}
+        </div>
+        <div class="modal-content">
+            <div>
+                <div class="modal-subtitle">{{ 'MODAL_INFO_STEP1_TITLE' | translate }}</div>
+                <div>
+                    {{ 'MODAL_INFO_STEP1_TEXT' | translate }} 
+                </div>
+            </div>
+
+            <div>
+                <div class="modal-subtitle">{{ 'MODAL_INFO_STEP2_TITLE' | translate }}</div>
+                <div>
+                    {{ 'MODAL_INFO_STEP2_TEXT' | translate }}
+                </div>
+            </div>
+
+            <div>
+                <div class="modal-subtitle">{{ 'MODAL_INFO_STEP3_TITLE' | translate }}</div>
+                <div>
+                    {{ 'MODAL_INFO_STEP3_TEXT' | translate }}
+                </div>
+            </div>
+        </div>      
+    </div>
+</app-modal>

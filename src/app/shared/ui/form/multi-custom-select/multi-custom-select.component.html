@@ -1,0 +1,36 @@
+<!-- Bárhova kattintasz lefut a toggleDropdown(), kivéve ahol (click)="$event.stopPropagation()" -->
+<div class="multi-select-wrapper" (click)="toggleDropdown()">
+
+  <div class="multi-select-display">
+    <div class="labels">
+      <label class="title">{{label | translate}}</label>
+      <!-- 1 elem: kiírjuk, több elem: elemszám + kiválasztva -->
+      <span class="selected-values">
+        {{ selectedValuesLabels.length === 1 
+      ? (selectedValuesLabels[0] | translate) 
+      : (selectedValuesLabels.length + ' ' + (`SELECTED` | translate)) }}
+      </span>
+    </div>
+
+    <div class="arrow">
+      <img src="/icons/down.png" alt="down-arrow">
+    </div>
+  </div>
+
+
+  <!-- Csak ha nyitva van a dropdown -->
+  <ul class="dropdown" [@dropdownAnimation] *ngIf="isOpen" (click)="$event.stopPropagation()">
+    <li (click)="toggleAny()">
+      <label class="any-label">
+        <input type="checkbox" [checked]="isSelected({value: 'any'})">
+        {{ `ANY` | translate}}
+      </label>
+    </li>
+
+    <li *ngFor="let option of options" (click)="toggleOption(option)">
+      <input type="checkbox" [checked]="isSelected(option)">
+      {{ option.labelKey | translate  }}
+    </li>
+  </ul>
+</div>
+

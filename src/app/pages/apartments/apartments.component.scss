@@ -1,0 +1,77 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+
+
+
+.section{
+  @include section($content-padding: 0 0 150px 0);
+  min-height: 100vh ;
+}
+
+
+
+
+
+
+
+
+.header{
+  padding-top: 120px;
+
+
+  .title{
+    @include text(
+      $family: $font-family-bebas, 
+      $size: 32px, 
+      $color: $color-grayish-blue,
+      $line: 1.1
+      );
+
+    
+  }
+
+
+  .subtitle{
+    @include text(
+      $size: 14px, 
+      $uppercase: true, 
+      $color: $color-dark-azul
+      );
+      
+  }
+
+
+  .orderBy{
+    @include flex($justify: flex-start, $align: flex-end);
+    margin-top: 40px;
+    margin-bottom: 20px;
+  }
+}
+
+
+
+
+
+
+
+
+.apartments{
+  @include grid($min-width: 270px, $gap: 3rem 2rem);
+  box-sizing: border-box;
+  margin-top: 15px;
+
+}
+
+
+
+
+
+
+
+
+.paginator{
+  padding-top: 50px;
+  @include flex($align: center, $justify: center)
+}

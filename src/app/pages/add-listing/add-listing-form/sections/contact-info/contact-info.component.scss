@@ -1,0 +1,24 @@
+@use '../shared.scss' as *;
+@use "mixins" as *;
+@use "variables" as *;
+
+.email{ 
+    @include responsive(listing){
+        height: 40px;
+        @include flex($align: center, $justify: flex-start);    
+    }
+
+    label{
+        @include responsive(listing){
+            width: 60px;
+        } 
+    }
+}
+
+
+
+
+
+.modal-container{
+    @include custom-modal();
+}

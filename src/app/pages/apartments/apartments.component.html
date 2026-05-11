@@ -1,0 +1,60 @@
+<div class="pur"></div>
+
+
+<app-search></app-search>
+
+
+<div class="text-strip dark">
+  <span *ngFor="let i of [].constructor(30)">
+    Amanecer
+  </span>
+</div>
+
+
+<div class="section">
+  <div class="content">
+
+    <div class="header">
+      <div class="title">{{"APARTMENTS_COMPONENT.TITLE" | translate}}</div>
+      <div class="subtitle">{{ "APARTMENTS_COMPONENT.SUBTITLE" | translate:{ number: allApartments.length } }}</div>
+
+      <div class="orderBy">
+        <app-custom-select
+          [options]="sortOptions"
+          [highlightIndexes]="[0, 3, 4, 7, 8]"
+          [(selectedValue)]="selectedSort"
+          (selectedValueChange)="applySort($event)"
+          >
+        </app-custom-select>            
+      </div>
+    </div>
+
+
+    <div class="apartments">
+      <app-apartment-card
+        *ngFor="let apartment of displayedApartments$ | async"
+        [apartment]="apartment"
+        >
+      </app-apartment-card>
+    </div>
+
+    <div  class="paginator" *ngIf="!isMobile">
+      <app-paginator 
+        [totalPages]="totalPages" 
+        [currentPage]="currentPage" 
+        (pageChange)="goToPage($event)"
+        >
+      </app-paginator>
+    </div>
+
+    <!-- Mobile: csak nyilak + oldalszám -->
+    <div class="paginator" *ngIf="isMobile">
+      <app-paginator
+        [totalPages]="totalPages"
+        [currentPage]="currentPage"
+        (pageChange)="goToPage($event)"
+        [compact]="true"> <!-- compact mód a PaginatorComponentben -->
+      </app-paginator>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="footer">
+    <a routerLink="/home" class="website-title">
+        <div class="title">Amanecer</div>
+        <div class="subtitle">budapest</div>
+    </a> 
+
+    <hr>
+
+    <div class="menu-and-copyright-wrapper">
+        <ul class="menu-items">
+            <ng-container *ngFor="let item of menuItems | slice:0:2">
+                <!-- HOME, RENTAL APARTMENT -->
+                <li>
+                    <a  [routerLink]="item.path" routerLinkActive="active">
+                        {{ item.label | translate }}
+                    </a>
+                </li>
+            </ng-container>
+
+            <!-- HU -->
+            <li>
+                <a (click)="switchLanguage()">
+                    {{currentLang}}
+                </a>
+            </li>
+
+            <ng-container *ngFor="let item of menuItems | slice:-1">
+                <!-- POST LISTING -->
+                <li>
+                    <a  [routerLink]="item.path" routerLinkActive="active">
+                        {{ item.label | translate }}
+                    </a>
+                </li>
+            </ng-container>
+        </ul>
+
+        <div>
+            <div class="copyright-text">{{ "COPYRIGHT" | translate}}</div>
+        </div>
+    </div>
+</div>
+
+
+<!--
+routerLinkActive
+Ez a direktíva azt csinálja, hogy hozzárendel egy CSS osztályt az adott elemhez, ha a hozzá tartozó route aktív. 
+Tehát ha az a link, amire kattintott a felhasználó, megegyezik a böngésző aktuális útvonalával, akkor az elem megkapja az active osztályt (vagy 
+bármit amit megadunk).
+
+[routerLinkActiveOptions]="{exact: true}
+exact: true azt jelenti, hogy pontosan a /home URL-re legyen aktív, nem az alútvonalaira.
+Ha nincs exact: true, akkor minden /home/... alútvonalnál is aktív lesz.
+-->

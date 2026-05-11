@@ -1,0 +1,27 @@
+@forward "mixins/breakpoints"; 
+@forward "mixins/layout"; //breakpoints
+@forward "mixins/typography";  //layout
+@forward "mixins/button";  //typography
+@forward "mixins/modal";  //breakpoints, layout, typography, button
+
+
+/*
+FONTOS a @forward-ok sorrendje!!!
+Mivel egymást hvják ezért annak kell feljebb kerülni aki senkit se hív meg és így tovább lefelé.
+*/
+
+
+/*
+Az aláhúzás a fájlnév előtt azt jelenti, hogy ez egy részfájl, amelyet nem fordt le önmagában css-re. 
+Tehát ezek csak akkor léteznek ha valahol @use vagy @forward importálja őket - nem generálja külön CSS fájlként a compiler
+Így nem keletkezik felslegesn .css fájl.
+*/
+
+
+
+/* 
+@forward és @use
+@use-t akkor használom amikor én akarom használni a fájlt.
+@forward-ot akkor használom amikor azt akarom, hogy egy scss fájl összegyűjtsön több másik fájlt és továbbadja őket másoknak.
+Tehát jelen esetben nem kell majd külön importálnom mindehol, hogy "mixins/button", "mixins/layout" stb, hanem elég csak a "mixins"-t.
+*/
